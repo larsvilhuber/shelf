@@ -5,7 +5,8 @@ Two halves, one feature (`collector`):
 - **Assign** gives every barcode-less copy in a scope the next generated code
   (`copy_labels.assign_codes`), in one write transaction whatever the count.
 - **Print** renders a sheet of Code 128 labels for an item, a code range or a
-  scope, laid out in millimetres for one of the Avery presets, at most
+  scope — for an item, a copy with no code gets an EAN-13 of the item's ISBN
+  or UPC instead — laid out in millimetres for one of the Avery presets, at most
   `SHEET_CAP` labels per render with Previous/Next links for the rest.
 
 Every route declares `require_role("editor")` **then** `require_feature`, the
@@ -24,7 +25,7 @@ from app.database import get_db
 from app.features import require_feature
 from app.routers import item_copies as copies_router
 from app.routers import labels_common
-from app.services import code128, copy_labels, item_copies
+from app.services import code128, copy_labels, ean13, item_copies
 from app.services import locations as location_svc
 
 page_router = APIRouter()
@@ -135,6 +136,19 @@ def _label_cell(code: str, title: str, copy_number: int, preset: copy_labels.Pre
     return {"key": code, "code": code, "title": short, "copy_number": copy_number, "svg": symbol, "note": note}
 
 
+def _retail_cell(code: str, title: str, copy_number: int, preset: copy_labels.Preset) -> dict:
+    """A label for a copy with no code: its item's ISBN or UPC as an EAN-13,
+    which reads as the cover's own barcode would. A stored code that is not a
+    valid EAN-13 (a wrong check digit, a short legacy value) falls back to the
+    Code 128 cell of the same text, which a scanner still reads as that text."""
+    cell = _label_cell(code, title, copy_number, preset)
+    if ean13.is_valid(code):
+        cell["svg"] = ean13.svg(code, height_mm=copy_labels.SYMBOL_HEIGHT_MM,
+                                module_mm=preset.module_mm(ean13.MODULES))
+        cell["note"] = None
+    return cell
+
+
 @page_router.get("/labels/sheet")
 async def labels_sheet(
     request: Request,
@@ -177,7 +191,9 @@ async def labels_sheet(
     rows = rows[:copy_labels.SHEET_CAP]
 
     cells = [
-        _label_cell(r["copy_barcode"], r["title"], r["copy_number"], stock) for r in rows
+        _label_cell(r["copy_barcode"], r["title"], r["copy_number"], stock) if r["copy_barcode"]
+        else _retail_cell(r["retail_code"], r["title"], r["copy_number"], stock)
+        for r in rows
     ]
     laid = labels_common.lay_out(cells, stock=stock, first=first, skip=skip, has_next=has_next,
                                  path="/labels/sheet", selector=selector)

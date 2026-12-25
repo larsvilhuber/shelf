@@ -185,6 +185,50 @@ class TestSheet:
         assert _labels(editor_client.get(f"/labels/sheet?item_id={item_id}").text) == [
             "SHF-000004", "SHF-000005", "SHF-000006"]
 
+    def test_item_sheet_prints_the_isbn_of_a_copy_with_no_code(self, editor_client, db):
+        """A book printed without a barcode: its item's sheet labels the bare
+        copy with the ISBN as an EAN-13, beside a coded copy's copy code."""
+        item_id = _insert_item(db, title="No barcode", isbn="9780306406157")
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 1, "is_primary": 1})
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 2,
+                                     "copy_barcode": "SHF-000009"})
+        db.commit()
+        text = editor_client.get(f"/labels/sheet?item_id={item_id}").text
+        assert _labels(text) == ["9780306406157", "SHF-000009"]
+        assert _symbols(text) == 2
+        assert 'aria-label="9780306406157"' in text   # the EAN-13 symbol
+
+    def test_item_sheet_falls_back_to_the_upc(self, editor_client, db):
+        item_id = _insert_item(db, title="Disc", isbn=None, upc="0012345678905",
+                               media_type="dvd")
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 1, "is_primary": 1})
+        db.commit()
+        assert _labels(editor_client.get(f"/labels/sheet?item_id={item_id}").text) == [
+            "0012345678905"]
+
+    def test_item_sheet_skips_a_bare_copy_with_no_retail_code(self, editor_client, db):
+        item_id = _insert_item(db, title="Nothing", isbn=None)
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 1, "is_primary": 1})
+        db.commit()
+        assert "No labels match this selection" in editor_client.get(
+            f"/labels/sheet?item_id={item_id}").text
+
+    def test_an_invalid_retail_code_prints_as_code_128(self, editor_client, db):
+        """A stored ISBN with a wrong check digit is not an EAN-13; the label
+        still carries its digits, in the symbology copy codes use."""
+        item_id = _insert_item(db, title="Typo", isbn="9780306406158")
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 1, "is_primary": 1})
+        db.commit()
+        text = editor_client.get(f"/labels/sheet?item_id={item_id}").text
+        assert _labels(text) == ["9780306406158"]
+        assert _symbols(text) == 1
+
+    def test_bulk_sheets_stay_copy_codes_only(self, editor_client, db):
+        item_id = _insert_item(db, title="Bare", isbn="9780306406157")
+        item_copies.insert_copy(db, {"item_id": item_id, "copy_number": 1, "is_primary": 1})
+        db.commit()
+        assert "No labels match this selection" in editor_client.get("/labels/sheet").text
+
     def test_direct_offset_renders_the_remainder(self, editor_client, db):
         _bare_copies(db, 301)
         _assign(editor_client)

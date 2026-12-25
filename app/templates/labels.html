@@ -32,7 +32,7 @@
     <!-- Print -->
     <div class="bg-shelf-card rounded-xl border border-shelf-border p-6">
         <h2 class="text-lg font-semibold mb-1">{{ _('Print labels') }}</h2>
-        <p class="text-sm text-shelf-muted mb-4">{{ _('Prints copies that have a barcode. To print one item\'s labels, use "Print labels for this item" on its page.') }}</p>
+        <p class="text-sm text-shelf-muted mb-4">{{ _('Prints copies that have a barcode. To print one item\'s labels, use "Print labels for this item" on its page.') }} {{ _('There, a copy with no code gets its ISBN or UPC as a barcode, for a book printed without one.') }}</p>
         <form method="get" action="{{ base_path }}/labels/sheet" class="space-y-4" data-labels-scope-form data-labels-print-form>
             {% with prefix='print' %}{% include "fragments/labels_scope.html" %}{% endwith %}
             <div class="flex flex-wrap gap-4">

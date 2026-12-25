@@ -156,6 +156,16 @@ class TestSheetCopies:
 
         assert [r["copy_barcode"] for r in got] == ["SHF-000001"]
 
+    def test_item_selector_adds_bare_copies_with_their_retail_code(self, db):
+        a = _insert_item(db, title="A", isbn="9780306406157")
+        _copy(db, a, 1, is_primary=1)
+        _copy(db, a, 2, "SHF-000001")
+
+        got = copy_labels.sheet_copies(db, code_prefix="SHF", item_id=a)
+
+        assert [(r["copy_barcode"], r["retail_code"]) for r in got] == [
+            (None, "9780306406157"), ("SHF-000001", None)]
+
 
 class TestPrefix:
     def test_default_and_stored(self, db):

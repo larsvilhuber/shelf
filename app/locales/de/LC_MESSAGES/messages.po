@@ -2038,16 +2038,16 @@ msgstr ""
 msgid "Komga sync failed — check server logs"
 msgstr ""
 
-#: app/routers/labels.py:37
+#: app/routers/labels.py:38
 msgid "Unknown scope"
 msgstr ""
 
-#: app/routers/labels.py:44
+#: app/routers/labels.py:45
 #, python-format
 msgid "There are no codes left after the highest %(prefix)s code. Change that barcode, or choose another prefix in Settings."
 msgstr ""
 
-#: app/routers/labels.py:96
+#: app/routers/labels.py:97
 msgid "Choose a location"
 msgstr ""
 
@@ -6974,6 +6974,10 @@ msgstr "Etiketten drucken"
 #: app/templates/labels.html:35
 msgid "Prints copies that have a barcode. To print one item's labels, use \"Print labels for this item\" on its page."
 msgstr "Druckt Exemplare mit Barcode. Um die Etiketten eines einzelnen Eintrags zu drucken, nutze „Etiketten für diesen Eintrag drucken“ auf seiner Seite."
+
+#: app/templates/labels.html:35
+msgid "There, a copy with no code gets its ISBN or UPC as a barcode, for a book printed without one."
+msgstr ""
 
 #: app/templates/labels.html:54
 #, python-format

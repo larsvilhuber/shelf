@@ -64,6 +64,13 @@ chosen by the same scopes. From an item page, **Print labels for this item**
 prints that item's copies. Each label carries the barcode, the code in text,
 and the title (cut at 40 characters).
 
+On that item sheet, a copy with no code still gets a label when the item has an
+ISBN or a UPC: the label carries the ISBN (else the UPC) as an EAN-13 barcode,
+the same symbol a retail cover prints. Stick it on a book printed without a
+barcode, and every Scan mode then finds the item as it would from the cover.
+A copy that has a code keeps its copy label, and the bulk scopes above still
+print copy codes only.
+
 Two label stocks are supported, with their published dimensions:
 
 | Stock | Paper | Labels per sheet | Label size |

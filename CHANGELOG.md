@@ -4,6 +4,15 @@ All notable changes to Shelf are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Labels for books printed without a barcode.** On an item's page, **Print labels
+  for this item** now also prints a copy that has no copy code, when the item has an
+  ISBN or a UPC: its label carries that ISBN (or UPC) as an EAN-13 barcode, so the
+  book scans as it would from a retail cover. Before, that sheet came out empty.
+
 ## [0.155.2] - 2026-12-24
 
 ### Fixed

@@ -161,19 +161,31 @@ def sheet_copies(db, *, code_prefix: str, scope: str | None = None,
                  offset: int = 0, limit: int = SHEET_CAP) -> list[dict]:
     """Live copies **with** a barcode, chosen by one selector, in print order.
 
-    Selectors: `item_id` (one item's copies), a code range `code_from`..
+    Selectors: `item_id` (one item's copies, see below), a code range `code_from`..
     `code_to` (generated codes under `code_prefix`, compared by number, so a
     hand-typed code never falls inside a range), or a `scope`. Ordered by
     barcode — by number for a range. Each row carries `copy_barcode`, `title`,
     `copy_number` and `item_id`.
+
+    For `item_id` only, a copy with no barcode is printed too when its item has
+    an ISBN or a UPC: its row's `copy_barcode` is `None` and `retail_code`
+    carries the ISBN, else the UPC, for an EAN-13 label that scans as the
+    cover's own barcode would — the label a book printed without one needs.
+    Every other row's `retail_code` is `None`. The bulk selectors stay copy
+    codes only: an item's page is where one decides its book has no barcode.
     """
     base = (
         "SELECT c.copy_barcode, c.copy_number, c.item_id, i.title FROM copies_live c "
         "JOIN items_live i ON i.id = c.item_id WHERE c.copy_barcode IS NOT NULL"
     )
     if item_id is not None:
+        retail = "COALESCE(NULLIF(TRIM(i.isbn), ''), NULLIF(TRIM(i.upc), ''))"
         rows = db.execute(
-            base + " AND c.item_id = ? ORDER BY c.copy_number LIMIT ? OFFSET ?",
+            "SELECT c.copy_barcode, c.copy_number, c.item_id, i.title, "
+            f"CASE WHEN c.copy_barcode IS NULL THEN {retail} END AS retail_code "
+            "FROM copies_live c JOIN items_live i ON i.id = c.item_id "
+            f"WHERE c.item_id = ? AND (c.copy_barcode IS NOT NULL OR {retail} IS NOT NULL) "
+            "ORDER BY c.copy_number LIMIT ? OFFSET ?",
             (item_id, limit, offset),
         ).fetchall()
         return [dict(r) for r in rows]
