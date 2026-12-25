@@ -1194,6 +1194,13 @@ MIGRATIONS: Sequence[tuple[int, str, str | Callable[[sqlite3.Connection], None]]
           AND ltrim(publish_year, (SELECT chars FROM blanks)) GLOB '[0-9][0-9][0-9][0-9]*'
           AND ltrim(publish_year, (SELECT chars FROM blanks)) NOT GLOB '[0-9][0-9][0-9][0-9][0-9]*'
           AND ltrim(publish_year, (SELECT chars FROM blanks)) NOT GLOB '0000*'"""),
+    # The label queue: when a copy's label was put aside to print later, so
+    # labels collect over days and print as one sheet (Labels page). NULL is
+    # "not queued", so no existing row needs a value. Migration-only, like
+    # 136-138: neither CREATE of item_copies has it, because a fresh install
+    # runs this ALTER too.
+    (146, "Add label queue time to item copies",
+     "ALTER TABLE item_copies ADD COLUMN label_queued_at TEXT"),
 )
 
 MIGRATION_TABLES = """

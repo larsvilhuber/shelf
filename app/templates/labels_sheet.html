@@ -1,6 +1,15 @@
 {% extends "label_sheet_base.html" %}
 {% block title %}{{ _('Label sheet') }} — Shelf{% endblock %}
 {% block back_link %}<a href="{{ base_path }}/labels" class="px-3 py-2 text-sm text-shelf-muted hover:text-shelf-text">{{ _('Back to Labels') }}</a>{% endblock %}
+{% block notice %}{% if queue_until %}
+    <div class="flex flex-wrap items-center gap-3" data-testid="labels-queue-done">
+        <button type="button" data-queue-until="{{ queue_until }}"
+                hx-post="{{ base_path }}/api/labels/queue/clear" hx-vals='{"until": "{{ queue_until }}"}'
+                hx-target="#labels-queue-result" hx-swap="innerHTML"
+                class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Printed: clear these from the queue') }}</button>
+        <span id="labels-queue-result"></span>
+    </div>
+{% endif %}{% endblock %}
 {% block empty_text %}{{ _('No labels match this selection.') }}{% endblock %}
 {% block label %}
             {% if cell.svg %}{{ cell.svg|safe }}{% else %}<span class="label-title" data-label-note>{{ cell.note }}</span>{% endif %}

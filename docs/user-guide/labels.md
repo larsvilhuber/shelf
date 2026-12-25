@@ -71,6 +71,22 @@ barcode, and every Scan mode then finds the item as it would from the cover.
 A copy that has a code keeps its copy label, and the bulk scopes above still
 print copy codes only.
 
+## The label queue
+
+To print labels a few at a time without wasting sheets, collect them first.
+On an item page, **Add to label queue** (beside **Print labels for this item**)
+puts that item's labels aside: each copy's code, or the item's ISBN or UPC for
+a copy with no code. The item then shows **In label queue** with a **Remove**
+link.
+
+The **Label queue** card at the top of the Labels page says how many labels
+are waiting. **Print queue** opens them as one sheet, oldest first. Once it is
+printed, **Printed: clear these from the queue** on that sheet empties the
+queue up to the newest label it showed, so a label queued meanwhile stays for
+next time. **Clear queue** on the Labels page empties it all. The queue is not
+part of a library export: it is a list of what to print next, not catalogue
+data.
+
 Two label stocks are supported, with their published dimensions:
 
 | Stock | Paper | Labels per sheet | Label size |

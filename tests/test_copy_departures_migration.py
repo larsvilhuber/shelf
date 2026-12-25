@@ -91,7 +91,8 @@ def test_upgrade_adds_the_columns_and_keeps_the_copy(tmp_path):
 
         _run_migrations(conn)
 
-        assert set(_columns(conn)) == set(old_columns) | set(NEW)
+        # label_queued_at: added to item_copies by a later migration (146).
+        assert set(_columns(conn)) == set(old_columns) | set(NEW) | {"label_queued_at"}
         kept = conn.execute(
             f"SELECT {', '.join(old_columns)} FROM item_copies").fetchall()
         assert [tuple(r) for r in kept] == [before]

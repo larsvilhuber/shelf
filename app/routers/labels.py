@@ -9,6 +9,10 @@ Two halves, one feature (`collector`):
   or UPC instead — laid out in millimetres for one of the Avery presets, at most
   `SHEET_CAP` labels per render with Previous/Next links for the rest.
 
+- **Queue** collects labels to print later: an item page queues its copies,
+  `/labels/sheet?queue=1` prints the queue oldest first, and Clear empties it
+  (or only up to the newest label of a printed sheet, `until`).
+
 Every route declares `require_role("editor")` **then** `require_feature`, the
 order the registry lint checks. The prefix is read with `copy_labels.prefix`
 **before** any write lock, because it may log (G3).
@@ -81,6 +85,35 @@ async def labels_count(
     return request.app.state.templates.TemplateResponse(
         request, "fragments/labels_count.html",
         {"count": count, "needs_location": needs_location},
+    )
+
+
+@router.get("/queue/count")
+async def labels_queue_count(
+    request: Request,
+    _=Depends(require_role("editor")),
+    __=Depends(require_feature("collector")),
+):
+    with get_db() as db:
+        count = copy_labels.queue_count(db)
+    return request.app.state.templates.TemplateResponse(
+        request, "fragments/labels_queue_count.html", {"count": count},
+    )
+
+
+@router.post("/queue/clear")
+async def labels_queue_clear(
+    request: Request,
+    until: str = Form(""),
+    _=Depends(require_role("editor")),
+    __=Depends(require_feature("collector")),
+):
+    until = until.strip()[:32] or None
+    with get_db() as db:
+        count = copy_labels.clear_queue(db, until)
+    return request.app.state.templates.TemplateResponse(
+        request, "fragments/labels_queue_cleared.html", {"count": count},
+        headers={"HX-Trigger": "labels-queue-changed"},
     )
 
 
@@ -157,6 +190,7 @@ async def labels_sheet(
     item_id: str = "",
     code_from: str = Query("", alias="from"),
     code_to: str = Query("", alias="to"),
+    queue: str = "",
     preset: str = "",
     start: str = "",
     offset: str = "",
@@ -164,6 +198,7 @@ async def labels_sheet(
     __=Depends(require_feature("collector")),
 ):
     stock, first, skip = labels_common.resolve_layout(preset, start, offset)
+    queued = bool(queue.strip())
     item = labels_common.optional_int(item_id, "item_id", minimum=1)
     if scope:
         scope, loc = _scope_args(scope, location_id)
@@ -171,7 +206,9 @@ async def labels_sheet(
         loc = labels_common.optional_int(location_id, "location_id", minimum=1)
 
     # The active selector, carried unchanged into the Previous/Next links.
-    if item is not None:
+    if queued:
+        selector = {"queue": 1}
+    elif item is not None:
         selector = {"item_id": item}
     elif code_from or code_to:
         selector = {k: v for k, v in (("from", code_from), ("to", code_to)) if v}
@@ -181,12 +218,15 @@ async def labels_sheet(
             selector["location_id"] = loc
 
     with get_db() as db:
-        code_prefix = copy_labels.prefix(db)
-        rows = copy_labels.sheet_copies(
-            db, code_prefix=code_prefix, scope=scope or "all", location_id=loc,
-            item_id=item, code_from=code_from or None, code_to=code_to or None,
-            offset=skip, limit=copy_labels.SHEET_CAP + 1,
-        )
+        if queued:
+            rows = copy_labels.queued_copies(db, offset=skip, limit=copy_labels.SHEET_CAP + 1)
+        else:
+            code_prefix = copy_labels.prefix(db)
+            rows = copy_labels.sheet_copies(
+                db, code_prefix=code_prefix, scope=scope or "all", location_id=loc,
+                item_id=item, code_from=code_from or None, code_to=code_to or None,
+                offset=skip, limit=copy_labels.SHEET_CAP + 1,
+            )
     has_next = len(rows) > copy_labels.SHEET_CAP
     rows = rows[:copy_labels.SHEET_CAP]
 
@@ -201,9 +241,43 @@ async def labels_sheet(
         request, "labels_sheet.html",
         {"stock": stock, "count": len(rows), "offset": skip, **laid,
          "form_action": "/labels/sheet",
+         # The queue sheet offers to clear what it shows, up to its newest label.
+         "queue_until": max(r["label_queued_at"] for r in rows) if queued and rows else None,
          "presets": copy_labels.PRESETS.values(), "selector": selector, "start": first,
          "padding": copy_labels.LABEL_PADDING_MM},
     )
+
+
+@item_router.post("/items/{item_id}/label-queue")
+async def queue_item_labels(
+    request: Request,
+    item_id: RowId,
+    _=Depends(require_role("editor")),
+    __=Depends(require_feature("collector")),
+):
+    """Put the item's copy labels in the label queue; re-render its Copies block."""
+    with get_db() as db:
+        if db.execute("SELECT 1 FROM items_live WHERE id = ?", (item_id,)).fetchone() is None:
+            return copies_router._refusal(i18n.gettext("Item not found"), 404)
+        copy_labels.queue_item(db, item_id)
+        db.commit()
+        return copies_router._render_block(request, db, item_id)
+
+
+@item_router.delete("/items/{item_id}/label-queue")
+async def unqueue_item_labels(
+    request: Request,
+    item_id: RowId,
+    _=Depends(require_role("editor")),
+    __=Depends(require_feature("collector")),
+):
+    """Take the item's copies out of the label queue; re-render its Copies block."""
+    with get_db() as db:
+        if db.execute("SELECT 1 FROM items_live WHERE id = ?", (item_id,)).fetchone() is None:
+            return copies_router._refusal(i18n.gettext("Item not found"), 404)
+        copy_labels.unqueue_item(db, item_id)
+        db.commit()
+        return copies_router._render_block(request, db, item_id)
 
 
 @item_router.post("/items/{item_id}/copies/{copy_id}/assign-code")

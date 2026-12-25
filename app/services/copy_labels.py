@@ -14,6 +14,11 @@ busy timeout and is dropped (G3). Every caller therefore reads `prefix(db)`
 **before** taking the write lock and passes the value in; `assign_codes` and
 `next_number` take it as an argument and never log.
 
+The label queue (`label_queued_at` on a copy) collects labels to print
+later: an item page queues its copies, the Labels page prints the queue as one
+sheet, oldest first, and clears it once printed. A queued copy with no code
+prints its item's ISBN or UPC, as on the item sheet (`RETAIL_SQL`).
+
 Scopes (which copies a bulk Assign or a sheet covers) are the three the design
 names: `all`, `no_identifier` (copies of items with no ISBN and no UPC), and
 `location` (that node only, not its descendants).
@@ -155,6 +160,86 @@ def assign_codes(db, code_prefix: str, scope: str,
     return len(rows), first, format_code(code_prefix, n - 1)
 
 
+#: An item's retail code for a copy label: the ISBN, else the UPC (both stored as 13 digits).
+RETAIL_SQL = "COALESCE(NULLIF(TRIM(i.isbn), ''), NULLIF(TRIM(i.upc), ''))"
+#: A copy that can be labelled: it has a code, or its item has a retail code.
+_PRINTABLE_SQL = f"(c.copy_barcode IS NOT NULL OR {RETAIL_SQL} IS NOT NULL)"
+
+
+def _now(db) -> str:
+    """Millisecond UTC timestamp, so a queue keeps the order labels were added."""
+    return db.execute("SELECT strftime('%Y-%m-%d %H:%M:%f', 'now')").fetchone()[0]
+
+
+def queue_item(db, item_id: int) -> int:
+    """Queue the label of every printable live copy of one item not yet queued.
+
+    Opens `BEGIN IMMEDIATE`; the caller's `with get_db()` commits. Returns the
+    number of copies queued (0 when nothing on the item can be labelled).
+    """
+    db.execute("BEGIN IMMEDIATE")
+    rows = db.execute(
+        "SELECT c.id FROM copies_live c JOIN items_live i ON i.id = c.item_id "
+        f"WHERE c.item_id = ? AND c.label_queued_at IS NULL AND {_PRINTABLE_SQL}",
+        (item_id,),
+    ).fetchall()
+    now = _now(db)
+    for r in rows:
+        update_copy(db, r["id"], {"label_queued_at": now})
+    return len(rows)
+
+
+def unqueue_item(db, item_id: int) -> int:
+    """Take one item's copies out of the label queue; returns how many were queued."""
+    db.execute("BEGIN IMMEDIATE")
+    rows = db.execute(
+        "SELECT id FROM copies_live WHERE item_id = ? AND label_queued_at IS NOT NULL",
+        (item_id,),
+    ).fetchall()
+    for r in rows:
+        update_copy(db, r["id"], {"label_queued_at": None})
+    return len(rows)
+
+
+def queue_count(db) -> int:
+    """Labels waiting in the queue (queued copies that can still be labelled)."""
+    return db.execute(
+        "SELECT COUNT(*) FROM copies_live c JOIN items_live i ON i.id = c.item_id "
+        f"WHERE c.label_queued_at IS NOT NULL AND {_PRINTABLE_SQL}"
+    ).fetchone()[0]
+
+
+def queued_copies(db, *, offset: int = 0, limit: int = SHEET_CAP) -> list[dict]:
+    """The label queue in the order it was filled. Rows carry the `sheet_copies`
+    item-selector keys (`copy_barcode`, `retail_code`, `copy_number`,
+    `item_id`, `title`) plus `label_queued_at`."""
+    rows = db.execute(
+        "SELECT c.copy_barcode, c.copy_number, c.item_id, i.title, c.label_queued_at, "
+        f"CASE WHEN c.copy_barcode IS NULL THEN {RETAIL_SQL} END AS retail_code "
+        "FROM copies_live c JOIN items_live i ON i.id = c.item_id "
+        f"WHERE c.label_queued_at IS NOT NULL AND {_PRINTABLE_SQL} "
+        "ORDER BY c.label_queued_at, c.id LIMIT ? OFFSET ?",
+        (limit, offset),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def clear_queue(db, until: str | None = None) -> int:
+    """Empty the label queue, or only the labels queued at or before `until`
+    (the newest `label_queued_at` of a printed sheet), so a label queued while
+    the sheet was printing stays queued. Returns how many were cleared."""
+    db.execute("BEGIN IMMEDIATE")
+    sql = "SELECT id FROM copies_live WHERE label_queued_at IS NOT NULL"
+    params: list = []
+    if until:
+        sql += " AND label_queued_at <= ?"
+        params.append(until)
+    rows = db.execute(sql, params).fetchall()
+    for r in rows:
+        update_copy(db, r["id"], {"label_queued_at": None})
+    return len(rows)
+
+
 def sheet_copies(db, *, code_prefix: str, scope: str | None = None,
                  location_id: int | None = None, item_id: int | None = None,
                  code_from: str | None = None, code_to: str | None = None,
@@ -179,7 +264,7 @@ def sheet_copies(db, *, code_prefix: str, scope: str | None = None,
         "JOIN items_live i ON i.id = c.item_id WHERE c.copy_barcode IS NOT NULL"
     )
     if item_id is not None:
-        retail = "COALESCE(NULLIF(TRIM(i.isbn), ''), NULLIF(TRIM(i.upc), ''))"
+        retail = RETAIL_SQL
         rows = db.execute(
             "SELECT c.copy_barcode, c.copy_number, c.item_id, i.title, "
             f"CASE WHEN c.copy_barcode IS NULL THEN {retail} END AS retail_code "

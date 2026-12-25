@@ -12,6 +12,10 @@ All notable changes to Shelf are documented here. The format follows
   for this item** now also prints a copy that has no copy code, when the item has an
   ISBN or a UPC: its label carries that ISBN (or UPC) as an EAN-13 barcode, so the
   book scans as it would from a retail cover. Before, that sheet came out empty.
+- **A label queue.** **Add to label queue** on an item page puts its labels aside, and
+  the new **Label queue** card on the Labels page prints everything waiting as one
+  sheet, oldest first, then clears what was printed. Labels collect over days instead
+  of being printed one item at a time.
 
 ## [0.155.2] - 2026-12-24
 

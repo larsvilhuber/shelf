@@ -1264,6 +1264,7 @@ msgstr "用户已删除"
 #: app/routers/hardcover.py:330 app/routers/item_copies.py:181
 #: app/routers/item_copies.py:238 app/routers/items.py:1460
 #: app/routers/items_catalog.py:707 app/routers/items_scan_modes.py:106
+#: app/routers/labels.py:261 app/routers/labels.py:277
 #: app/routers/related_media.py:43 app/routers/related_media.py:79
 #: app/routers/related_media.py:103 app/routers/related_media.py:120
 #: app/routers/scan_copy.py:61 app/routers/tags.py:116 app/routers/tags.py:132
@@ -1937,7 +1938,7 @@ msgstr "未选择目标位置"
 #: app/templates/fragments/filter_counts_oob.html:47
 #: app/templates/fragments/item_copies.html:108
 #: app/templates/fragments/item_copies.html:113
-#: app/templates/fragments/item_copies.html:140
+#: app/templates/fragments/item_copies.html:147
 #: app/templates/fragments/item_copy_edit.html:49
 #: app/templates/fragments/trash_list.html:156 app/templates/intake.html:56
 #: app/templates/intake.html:203 app/templates/music.html:75
@@ -2032,16 +2033,16 @@ msgstr "Komga 媒体库选择已保存"
 msgid "Komga sync failed — check server logs"
 msgstr "Komga 同步失败——请查看服务器日志"
 
-#: app/routers/labels.py:38
+#: app/routers/labels.py:42
 msgid "Unknown scope"
 msgstr "未知的范围"
 
-#: app/routers/labels.py:45
+#: app/routers/labels.py:49
 #, python-format
 msgid "There are no codes left after the highest %(prefix)s code. Change that barcode, or choose another prefix in Settings."
 msgstr ""
 
-#: app/routers/labels.py:97
+#: app/routers/labels.py:130
 msgid "Choose a location"
 msgstr "请选择位置"
 
@@ -4829,6 +4830,7 @@ msgstr "已连接为"
 #: app/templates/account.html:204 app/templates/account.html:269
 #: app/templates/account.html:329
 #: app/templates/fragments/fill_session_panel.html:38
+#: app/templates/fragments/item_copies.html:123
 #: app/templates/fragments/settings/library.html:133
 #: app/templates/fragments/settings/library.html:207
 #: app/templates/fragments/settings/library.html:242
@@ -6458,7 +6460,7 @@ msgstr "未归还"
 #: app/templates/fragments/item_copies.html:105
 #: app/templates/fragments/item_copies.html:108
 #: app/templates/fragments/item_copies.html:113
-#: app/templates/fragments/item_copies.html:128
+#: app/templates/fragments/item_copies.html:135
 #: app/templates/fragments/journal_timeline.html:105
 #: app/templates/fragments/settings/library.html:138
 #: app/templates/fragments/settings/tags.html:29
@@ -6900,7 +6902,7 @@ msgid "Next"
 msgstr "下一页"
 
 #: app/templates/label_sheet_base.html:39
-#: app/templates/label_sheet_base.html:58 app/templates/labels.html:40
+#: app/templates/label_sheet_base.html:58 app/templates/labels.html:58
 #: app/templates/labels_sheet.html:2
 msgid "Label sheet"
 msgstr "标签纸"
@@ -6914,7 +6916,7 @@ msgstr "标签 %(first)s&ndash;%(last)s"
 msgid "Print"
 msgstr "打印"
 
-#: app/templates/label_sheet_base.html:67 app/templates/labels.html:49
+#: app/templates/label_sheet_base.html:67 app/templates/labels.html:67
 msgid "Start at label"
 msgstr "起始标签位置"
 
@@ -6948,40 +6950,60 @@ msgstr "先为各册分配条码，再打印到标签纸上。在任意扫码模
 msgid "change the prefix in Settings"
 msgstr "在设置中更改前缀"
 
-#: app/templates/labels.html:17 app/templates/labels.html:26
+#: app/templates/labels.html:17
+msgid "Label queue"
+msgstr ""
+
+#: app/templates/labels.html:18
+msgid "Labels put aside from item pages, to print together on one sheet, oldest first."
+msgstr ""
+
+#: app/templates/labels.html:24
+msgid "Print queue"
+msgstr ""
+
+#: app/templates/labels.html:27
+msgid "Empty the label queue?"
+msgstr ""
+
+#: app/templates/labels.html:28
+msgid "Clear queue"
+msgstr ""
+
+#: app/templates/labels.html:35 app/templates/labels.html:44
 msgid "Assign codes"
 msgstr "分配条码"
 
-#: app/templates/labels.html:18
+#: app/templates/labels.html:36
 msgid "Copies that already have a barcode — generated or typed — are never changed."
 msgstr "已有条码的册（无论是生成的还是手动输入的）都不会被更改。"
 
-#: app/templates/labels.html:34
+#: app/templates/labels.html:52
 msgid "Print labels"
 msgstr "打印标签"
 
-#: app/templates/labels.html:35
+#: app/templates/labels.html:53
 msgid "Prints copies that have a barcode. To print one item's labels, use \"Print labels for this item\" on its page."
 msgstr "打印已有条码的册。如需只打印某个条目的标签，请在该条目页面使用「打印此条目的条码标签」。"
 
-#: app/templates/labels.html:35
+#: app/templates/labels.html:53
 msgid "There, a copy with no code gets its ISBN or UPC as a barcode, for a book printed without one."
 msgstr ""
 
-#: app/templates/labels.html:54
+#: app/templates/labels.html:72
 #, python-format
 msgid "Start at a later position to use up a part-used sheet. Print at 100%% scale with no fit-to-page."
 msgstr "从靠后的位置开始，可用完已用过一部分的标签纸。请按 100%% 比例打印，不要勾选「适合页面」。"
 
-#: app/templates/labels.html:57
+#: app/templates/labels.html:75
 msgid "Print sheet"
 msgstr "打印标签页"
 
-#: app/templates/labels.html:64
+#: app/templates/labels.html:82
 msgid "Labels for locations are separate. Their QR code opens the page of the location, and they need no barcode."
 msgstr ""
 
-#: app/templates/labels.html:67
+#: app/templates/labels.html:85
 msgid "Print a label for a location"
 msgstr ""
 
@@ -6989,12 +7011,16 @@ msgstr ""
 msgid "Back to Labels"
 msgstr "返回条码标签"
 
-#: app/templates/labels_sheet.html:4 app/templates/location_labels.html:29
+#: app/templates/labels_sheet.html:9
+msgid "Printed: clear these from the queue"
+msgstr ""
+
+#: app/templates/labels_sheet.html:13 app/templates/location_labels.html:29
 msgid "No labels match this selection."
 msgstr "没有符合所选条件的标签。"
 
 #: app/templates/fragments/shelf_fill_result.html:12
-#: app/templates/labels_sheet.html:8
+#: app/templates/labels_sheet.html:17
 #, python-format
 msgid "copy %(n)s"
 msgstr "第 %(n)s 册"
@@ -9208,42 +9234,50 @@ msgstr "第 %(n)s 位"
 msgid "Copies"
 msgstr "册"
 
-#: app/templates/fragments/item_copies.html:118
+#: app/templates/fragments/item_copies.html:122
 msgid "Print labels for this item"
 msgstr "打印此条目的条码标签"
 
-#: app/templates/fragments/item_copies.html:121
+#: app/templates/fragments/item_copies.html:123
+msgid "In label queue"
+msgstr ""
+
+#: app/templates/fragments/item_copies.html:124
+msgid "Add to label queue"
+msgstr ""
+
+#: app/templates/fragments/item_copies.html:128
 #, python-format
 msgid "Find this copy — #%(n)s"
 msgstr "查找第 %(n)s 册"
 
-#: app/templates/fragments/item_copies.html:125
+#: app/templates/fragments/item_copies.html:132
 msgid "No longer here"
 msgstr ""
 
-#: app/templates/fragments/item_copies.html:128
+#: app/templates/fragments/item_copies.html:135
 #, python-format
 msgid "Edit the departure of copy #%(n)s"
 msgstr ""
 
-#: app/templates/fragments/item_copies.html:128
+#: app/templates/fragments/item_copies.html:135
 #, python-format
 msgid "Put back copy #%(n)s"
 msgstr ""
 
-#: app/templates/fragments/item_copies.html:128
+#: app/templates/fragments/item_copies.html:135
 msgid "Put back"
 msgstr ""
 
-#: app/templates/fragments/item_copies.html:138
+#: app/templates/fragments/item_copies.html:145
 msgid "Location for the new copy"
 msgstr "新册的位置"
 
-#: app/templates/fragments/item_copies.html:146
+#: app/templates/fragments/item_copies.html:153
 msgid "+ Add copy"
 msgstr "+ 添加一册"
 
-#: app/templates/fragments/item_copies.html:152
+#: app/templates/fragments/item_copies.html:159
 msgid "This item has left…"
 msgstr ""
 
@@ -9439,6 +9473,22 @@ msgstr "请选择位置。"
 msgid "%(num)s copy would get a code."
 msgid_plural "%(num)s copies would get a code."
 msgstr[0] "将为 %(num)s 册分配条码。"
+
+#: app/templates/fragments/labels_queue_cleared.html:1
+#, python-format
+msgid "%(num)s label cleared from the queue."
+msgid_plural "%(num)s labels cleared from the queue."
+msgstr[0] ""
+
+#: app/templates/fragments/labels_queue_count.html:1
+#, python-format
+msgid "%(num)s label waiting."
+msgid_plural "%(num)s labels waiting."
+msgstr[0] ""
+
+#: app/templates/fragments/labels_queue_count.html:1
+msgid "The queue is empty. Add labels from an item page with \"Add to label queue\"."
+msgstr ""
 
 #: app/templates/fragments/labels_scope.html:5
 msgid "Which copies"
