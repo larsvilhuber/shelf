@@ -1,0 +1,22 @@
+{# htmx, so Shelf's busy handler disables Identify and marks it aria-busy while the bridge
+   works (10-30 s); extra taps are dropped (hx-sync), and only #cover-results is swapped.
+   Without JS the plain POST still renders the whole page. #}
+<style>
+  #cover-identify .busy, #cover-wait { display: none; }
+  #cover-identify[aria-busy="true"] .busy { display: inline; }
+  #cover-identify[aria-busy="true"] .idle { display: none; }
+  #cover-form:has(#cover-identify[aria-busy="true"]) #cover-wait { display: block; }
+</style>
+<form id="cover-form" method="post" action="{{ base_path }}/intake/cover" enctype="multipart/form-data"
+      hx-post="{{ base_path }}/intake/cover" hx-encoding="multipart/form-data" hx-sync="this:drop"
+      hx-target="#cover-results" hx-select="#cover-results" hx-swap="outerHTML"
+      class="bg-shelf-card border border-shelf-border rounded-xl p-6 mb-6">
+    <h2 class="text-lg font-semibold mb-2">{{ _('Photo of the cover') }}</h2>
+    <p class="text-sm text-shelf-muted mb-4">{{ _('For a record without a barcode: photograph the front cover, straight on, filling the frame. Recognition takes 10 to 30 seconds.') }}</p>
+    <label for="music-cover-photo" class="block text-sm font-medium text-shelf-muted mb-1">{{ _('Photo') }}</label>
+    <input id="music-cover-photo" name="photo" type="file" accept="image/*" capture="environment" required class="w-full text-sm text-shelf-text">
+    <div class="flex gap-3 mt-4">
+        <button id="cover-identify" type="submit" class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm disabled:opacity-60"><span class="idle">{{ _('Identify') }}</span><span class="busy">{{ _('Recognising…') }}</span></button>
+    </div>
+    <p id="cover-wait" role="status" class="text-sm text-shelf-muted mt-3">{{ _('Recognising the cover, then searching MusicBrainz. This takes 10 to 30 seconds; the results appear below.') }}</p>
+</form>

@@ -1513,6 +1513,9 @@ templates.env.globals["current_locale"] = i18n.current_locale.get
 templates.env.globals["js_catalog"] = i18n.js_catalog
 templates.env.globals["language_names"] = i18n.LANGUAGE_NAMES
 templates.env.globals["i18n_enabled"] = i18n.enabled
+# Local patch: Intake → Record cover (app/routers/music_photo.py)
+from app.routers import music_photo  # noqa: E402
+templates.env.globals["cover_photo_enabled"] = music_photo.enabled
 
 templates.env.filters["strip_html"] = strip_html
 templates.env.filters["money"] = format_money
@@ -1965,6 +1968,7 @@ app.include_router(copy_departures.router)
 app.include_router(scan_copy.router)
 app.include_router(intake.router)
 app.include_router(archive.router)
+app.include_router(music_photo.router)
 app.include_router(music.router)
 app.include_router(shelf_fill.router)
 app.include_router(fill_sessions.router)

@@ -845,6 +845,7 @@ def test_every_top_level_page_is_reachable_from_the_nav():
         ),
         "/setup": "pre-auth, first run only",
         "/health": "machine endpoint, not a page",
+        "/intake/cover": "local patch: the Record cover tab of /intake (fragments/intake_tabs.html)",
         "/sw.js": "service worker asset",
         "/account": (
             "reached from the Account link in the account menu "

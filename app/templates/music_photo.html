@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Identify a record from its cover') }} — Shelf{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto">
+    {% set intake_tab = 'cover' %}{% include "fragments/intake_tabs.html" %}
+    <h1 class="text-2xl font-bold mb-1">{{ _('Identify a record from its cover') }}</h1>
+    <p class="text-sm text-shelf-muted mb-6">{{ _('Take a photo of the cover. Claude proposes the releases it could be; pick one to search MusicBrainz, then add the exact pressing.') }}</p>
+
+    {% include "fragments/music_photo_form.html" %}
+
+    <div id="cover-results">
+    {% if error %}
+    <div role="alert" class="mb-6 rounded-lg border border-shelf-border bg-shelf-card px-4 py-3 text-sm text-shelf-error">{{ error }}</div>
+    {% endif %}
+
+    {% if candidates %}
+    <section class="mb-6">
+        <h2 class="text-lg font-semibold mb-3">{{ _('Possible matches') }}</h2>
+        <div class="space-y-3">
+            {% for c in candidates %}
+            <article class="bg-shelf-card border border-shelf-border rounded-xl p-4">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="min-w-0">
+                        <h3 class="font-semibold">{{ c.title }}</h3>
+                        {% if c.artist %}<p class="text-sm text-shelf-accent2 mt-1">{{ c.artist }}</p>{% endif %}
+                        <p class="text-xs text-shelf-muted mt-2">
+                            {%- set bits = [c.year, c.label, c.catalog_number, c.format] | select | list -%}
+                            {{ bits | join(' · ') }}
+                        </p>
+                        {% if c.reason %}<p class="text-xs text-shelf-muted mt-2 italic">{{ c.reason }}</p>{% endif %}
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded-full border border-shelf-border text-shelf-muted whitespace-nowrap">
+                        {% if c.confidence == 'high' %}{{ _('likely') }}{% elif c.confidence == 'medium' %}{{ _('possible') }}{% else %}{{ _('guess') }}{% endif %}
+                    </span>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-3">
+                    {% set best = c.best or (c.links[0] if c.links and c.links[0].hits is none else none) %}
+                    {% for link in c.links %}
+                    {% if link.hits is none or link.hits > 0 or not c.best %}
+                    <a href="{{ base_path }}{{ link.href }}" class="px-3 py-2 {% if link is sameas best %}bg-shelf-accent text-white{% else %}bg-shelf-bg border border-shelf-border text-shelf-muted hover:text-shelf-text{% endif %} rounded-lg text-sm">{{ _('Search MusicBrainz') }}: {{ link.label }}{% if link.hits is not none %} ({{ _('%(n)s found', n=link.hits) if link.hits < 20 else _('20+ found') }}){% endif %}</a>
+                    {% endif %}
+                    {% endfor %}
+                    {% if c.releases %}
+                    <div class="w-full space-y-2 mt-1">
+                        {% for release in c.releases %}
+                        <div class="flex flex-wrap items-start justify-between gap-3 bg-shelf-bg border border-shelf-border rounded-lg p-3">
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium">{{ release.title }}{% if release.artist_credit %} <span class="text-shelf-accent2">— {{ release.artist_credit }}</span>{% endif %}</p>
+                                <p class="text-xs text-shelf-muted mt-1">
+                                    {{ release.shelf_media_label }}
+                                    {% if release.release_date %} · {{ release.release_date }}{% endif %}
+                                    {% if release.country %} · {{ release.country }}{% endif %}
+                                    {% if release.label %} · {{ release.label }}{% endif %}
+                                    {% if release.catalog_number %} · {{ release.catalog_number }}{% endif %}
+                                    {% if release.format_summary %} · {{ release.format_summary }}{% endif %}
+                                </p>
+                            </div>
+                            <form method="post" action="{{ base_path }}/api/music/add" class="flex flex-wrap gap-2">
+                                <input type="hidden" name="release_id" value="{{ release.musicbrainz_release_id }}">
+                                <select name="media_type" required class="bg-shelf-card border border-shelf-border rounded-lg px-2 py-1 text-sm">
+                                    {% if not release.shelf_media_type %}<option value="" selected disabled>{{ _('Choose format') }}</option>{% endif %}
+                                    {% for key, label in music_media_types.items() %}
+                                    <option value="{{ key }}" {% if key == release.shelf_media_type %}selected{% endif %}>{{ _(label) }}</option>
+                                    {% endfor %}
+                                </select>
+                                <select name="location_id" class="bg-shelf-card border border-shelf-border rounded-lg px-2 py-1 text-sm">
+                                    <option value="">{{ _('No location') }}</option>
+                                    {% for loc in locations %}<option value="{{ loc.id }}">{{ loc.name }}</option>{% endfor %}
+                                </select>
+                                <button type="submit" class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-sm">{{ _('Add release') }}</button>
+                            </form>
+                        </div>
+                        {% endfor %}
+                        {% if c.best.hits > c.releases | length %}<p class="text-xs text-shelf-muted">{{ _('More pressings: use the highlighted search button.') }}</p>{% endif %}
+                    </div>
+                    {% endif %}
+                    {% if c.links and c.links | selectattr('hits', 'none') | list | length == 0 and not c.best %}
+                    <p class="text-xs text-shelf-muted w-full">{{ _('MusicBrainz found nothing for this one. Edit the search on the Music page.') }}</p>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if seen_text %}
+    <details class="mb-6 bg-shelf-card border border-shelf-border rounded-xl p-4 text-sm">
+        <summary class="cursor-pointer text-shelf-muted">{{ _('Text read on the cover') }}</summary>
+        <pre class="mt-2 whitespace-pre-wrap text-shelf-text">{{ seen_text }}</pre>
+    </details>
+    {% endif %}
+    {% if meta %}<p class="text-xs text-shelf-muted">{{ _('Recognised by %(model)s in %(s)s s. The photo was not kept.', model=meta.model, s=meta.seconds) }}</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

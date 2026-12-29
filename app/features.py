@@ -286,7 +286,8 @@ FEATURES: dict[str, Feature] = {
         profile="standard",
         nav_tabs=("music",),
         entry_path="/music",
-        modules=("app.routers.music",),
+        # app.routers.music_photo: local patch (Intake -> Record cover adds music releases).
+        modules=("app.routers.music", "app.routers.music_photo"),
         routes=(("GET", "/api/items/{item_id}/cover-thumbnail"),),
     ),
     "periodicals": Feature(

@@ -32,7 +32,7 @@ msgid "You no longer have access here. Shelf refused this request. Reload the pa
 msgstr ""
 
 #: app/browse_columns.py:62 app/templates/fragments/music_match.html:29
-#: app/templates/intake.html:216 app/templates/item_edit.html:76
+#: app/templates/intake.html:217 app/templates/item_edit.html:76
 #: app/templates/location_order.html:42 app/templates/valuation_report.html:80
 msgid "Title"
 msgstr "Titolo"
@@ -51,7 +51,7 @@ msgstr "Tipo"
 #: app/templates/fragments/item_copy_edit.html:46
 #: app/templates/fragments/labels_scope.html:12
 #: app/templates/fragments/manual_add_form.html:162
-#: app/templates/intake.html:245 app/templates/item_edit.html:24
+#: app/templates/intake.html:246 app/templates/item_edit.html:24
 #: app/templates/item_edit.html:289 app/templates/item_edit.html:294
 msgid "Location"
 msgstr "Posizione"
@@ -102,7 +102,7 @@ msgstr "Pagine"
 msgid "Language"
 msgstr "Lingua"
 
-#: app/browse_columns.py:74 app/templates/intake.html:149
+#: app/browse_columns.py:74 app/templates/intake.html:150
 #: app/templates/stats_wrapup.html:41
 msgid "Added"
 msgstr "Aggiunto il"
@@ -169,7 +169,7 @@ msgstr "Durata"
 msgid "Disc format"
 msgstr ""
 
-#: app/browse_filters.py:409 app/features.py:421 app/services/duplicates.py:94
+#: app/browse_filters.py:409 app/features.py:422 app/services/duplicates.py:94
 #: app/templates/fragments/digitization_filter.html:6
 #: app/templates/fragments/digitization_root.html:12
 msgid "Digitization"
@@ -731,159 +731,159 @@ msgstr "Musica"
 msgid "Music releases with Discogs details."
 msgstr "Uscite musicali con i dettagli di Discogs."
 
-#: app/features.py:293 app/nav.py:53
+#: app/features.py:294 app/nav.py:53
 #: app/templates/periodical_publication.html:2 app/templates/periodicals.html:2
 #: app/templates/periodicals.html:8
 msgid "Periodicals"
 msgstr "Periodici"
 
-#: app/features.py:294
+#: app/features.py:295
 msgid "Magazines and other periodicals, grouped by publication."
 msgstr "Riviste e altri periodici, raggruppati per pubblicazione."
 
-#: app/features.py:306 app/nav.py:60 app/templates/location.html:32
+#: app/features.py:307 app/nav.py:60 app/templates/location.html:32
 #: app/templates/shelf_fill.html:2 app/templates/shelf_fill.html:9
 msgid "Shelf Fill"
 msgstr "Riempi scaffale"
 
-#: app/features.py:307
+#: app/features.py:308
 msgid "Place items on shelves and see how full each location is."
 msgstr "Sistema gli elementi sugli scaffali e guarda quanto è piena ogni posizione."
 
-#: app/features.py:314 app/services/browse_counts.py:35
-#: app/templates/intake.html:2 app/templates/intake.html:5
-#: app/templates/intake.html:11
+#: app/features.py:315 app/services/browse_counts.py:35
+#: app/templates/intake.html:2 app/templates/intake.html:6
+#: app/templates/intake.html:12
 msgid "Photo Intake"
 msgstr "Acquisizione da foto"
 
-#: app/features.py:315
+#: app/features.py:316
 msgid "Add many books at once from a photo of a shelf."
 msgstr "Aggiungi più libri contemporaneamente dalla foto di uno scaffale."
 
-#: app/features.py:323
+#: app/features.py:324
 msgid "Needs a vision service. Most charge for use; Ollama is free on your own machine."
 msgstr ""
 
-#: app/features.py:327 app/services/duplicates.py:96
+#: app/features.py:328 app/services/duplicates.py:96
 msgid "Hardcover"
 msgstr "Hardcover"
 
-#: app/features.py:328
+#: app/features.py:329
 msgid "Discover, reading-status sync and transfers with Hardcover."
 msgstr "Scoperta, sincronizzazione dello stato di lettura e trasferimenti con Hardcover."
 
-#: app/features.py:352 app/features.py:454
+#: app/features.py:353 app/features.py:455
 msgid "Needs a free Hardcover token."
 msgstr ""
 
-#: app/features.py:356
+#: app/features.py:357
 msgid "Audiobookshelf sync"
 msgstr "Sincronizzazione Audiobookshelf"
 
-#: app/features.py:357
+#: app/features.py:358
 msgid "Import and link items from Audiobookshelf libraries."
 msgstr "Importa e collega elementi dalle librerie di Audiobookshelf."
 
-#: app/features.py:371
+#: app/features.py:372
 msgid "Needs your own Audiobookshelf server and its API key."
 msgstr ""
 
-#: app/features.py:375
+#: app/features.py:376
 msgid "Komga"
 msgstr "Komga"
 
-#: app/features.py:376
+#: app/features.py:377
 msgid "Link comics and manga to a Komga server."
 msgstr "Collega fumetti e manga a un server Komga."
 
-#: app/features.py:389
+#: app/features.py:390
 msgid "Needs your own Komga server and its API key."
 msgstr ""
 
-#: app/features.py:393
+#: app/features.py:394
 msgid "RomM"
 msgstr "RomM"
 
-#: app/features.py:394
+#: app/features.py:395
 msgid "Link video games to a RomM server."
 msgstr "Collega i videogiochi a un server RomM."
 
-#: app/features.py:407
+#: app/features.py:408
 msgid "Needs your own RomM server and its API token."
 msgstr ""
 
-#: app/features.py:412 app/nav.py:62 app/templates/trip.html:2
+#: app/features.py:413 app/nav.py:62 app/templates/trip.html:2
 #: app/templates/trip.html:34
 msgid "Trip list"
 msgstr ""
 
-#: app/features.py:413
+#: app/features.py:414
 msgid "Suggests unread books for a trip and keeps one packing list for the library."
 msgstr ""
 
-#: app/features.py:422
+#: app/features.py:423
 msgid "Record which discs and tapes you have copied to a server, and list what is left."
 msgstr ""
 
-#: app/features.py:428
+#: app/features.py:429
 msgid "Collector tools"
 msgstr "Strumenti da collezionista"
 
-#: app/features.py:429
+#: app/features.py:430
 msgid "Copy barcode labels, shelf audits and the duplicate finder."
 msgstr "Etichette con codice a barre per le copie, inventari degli scaffali e ricerca dei duplicati."
 
-#: app/features.py:441 app/templates/fragments/settings/release_radar.html:8
+#: app/features.py:442 app/templates/fragments/settings/release_radar.html:8
 msgid "Release radar"
 msgstr "Radar delle uscite"
 
-#: app/features.py:442
+#: app/features.py:443
 msgid "Watch series for newly announced volumes and send a daily digest."
 msgstr "Segui le serie per i nuovi volumi annunciati e invia un riepilogo giornaliero."
 
-#: app/features.py:458 app/templates/account.html:135
+#: app/features.py:459 app/templates/account.html:135
 #: app/templates/fragments/settings/users.html:112
 msgid "API tokens"
 msgstr "Token API"
 
-#: app/features.py:459
+#: app/features.py:460
 msgid "Read-only API tokens for dashboards and scripts, and the /api/v1 endpoints they read."
 msgstr "Token API di sola lettura per dashboard e script, e gli endpoint /api/v1 che leggono."
 
-#: app/features.py:470
+#: app/features.py:471
 msgid "Minimal"
 msgstr "Essenziale"
 
-#: app/features.py:470
+#: app/features.py:471
 msgid "Scan, catalogue and browse. Nothing optional."
 msgstr "Scansiona, cataloga e sfoglia. Niente di facoltativo."
 
-#: app/features.py:471
+#: app/features.py:472
 msgid "Standard"
 msgstr "Standard"
 
-#: app/features.py:471
+#: app/features.py:472
 msgid "The everyday extras for a home library."
 msgstr "Gli extra di tutti i giorni per una biblioteca di casa."
 
-#: app/features.py:473
+#: app/features.py:474
 msgid "Everything"
 msgstr "Tutto"
 
-#: app/features.py:474
+#: app/features.py:475
 msgid "Every feature, including sharing, valuation, photo intake and the integrations."
 msgstr "Ogni funzionalità, compresi condivisione, valutazione, acquisizione da foto e integrazioni."
 
-#: app/features.py:617 app/features.py:651
+#: app/features.py:618 app/features.py:652
 msgid "Turn it off anyway?"
 msgstr "Disattivarla comunque?"
 
-#: app/features.py:678
+#: app/features.py:679
 #, python-format
 msgid "Apply %(profile)s anyway?"
 msgstr "Applicare %(profile)s comunque?"
 
-#: app/features.py:684 app/templates/feature_disabled.html:7
+#: app/features.py:685 app/templates/feature_disabled.html:7
 #, python-format
 msgid "%(feature)s is turned off on this Shelf."
 msgstr "%(feature)s è disattivato su questo Shelf."
@@ -1004,7 +1004,7 @@ msgstr "Duplicati"
 
 #: app/nav.py:80 app/routers/items_common.py:84
 #: app/templates/fragments/settings/page_header.html:3
-#: app/templates/intake.html:11 app/templates/settings.html:2
+#: app/templates/intake.html:12 app/templates/settings.html:2
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -1715,7 +1715,7 @@ msgstr ""
 msgid "Invalid photo dimensions"
 msgstr "Dimensioni della foto non valide"
 
-#: app/routers/intake.py:75 app/templates/intake.html:10
+#: app/routers/intake.py:75 app/templates/intake.html:11
 msgid "No vision provider configured"
 msgstr "Nessun servizio di visione configurato"
 
@@ -1728,6 +1728,7 @@ msgid "Photo is too large (max 10 MB)"
 msgstr "La foto è troppo grande (massimo 10 MB)"
 
 #: app/routers/intake.py:117 app/routers/intake.py:126
+#: app/routers/music_photo.py:147
 msgid "Empty upload"
 msgstr "Caricamento vuoto"
 
@@ -2263,9 +2264,9 @@ msgstr "Nessuna posizione di destinazione selezionata"
 #: app/templates/fragments/item_copies.html:143
 #: app/templates/fragments/item_copy_edit.html:49
 #: app/templates/fragments/trash_list.html:156
-#: app/templates/fragments/trip_row.html:33 app/templates/intake.html:56
-#: app/templates/intake.html:246 app/templates/music.html:77
-#: app/templates/valuation_report.html:69
+#: app/templates/fragments/trip_row.html:33 app/templates/intake.html:57
+#: app/templates/intake.html:247 app/templates/music.html:77
+#: app/templates/music_photo.html:67 app/templates/valuation_report.html:69
 msgid "No location"
 msgstr "Nessuna posizione"
 
@@ -2473,7 +2474,8 @@ msgstr "Nessuna uscita su Discogs corrisponde alla ricerca."
 msgid "Discogs lookup failed."
 msgstr "Consultazione di Discogs non riuscita."
 
-#: app/routers/music.py:170 app/templates/music.html:70
+#: app/routers/music.py:170 app/routers/music_photo.py:106
+#: app/templates/music.html:70 app/templates/music_photo.html:61
 msgid "Choose format"
 msgstr "Scegli il formato"
 
@@ -2553,6 +2555,57 @@ msgstr "ID dell'uscita Discogs non valido"
 #: app/routers/music.py:798
 msgid "Discogs did not return a concrete release"
 msgstr "Discogs non ha restituito un'uscita precisa"
+
+#: app/routers/music_photo.py:65 app/templates/fragments/music_discogs.html:84
+#: app/templates/fragments/music_match.html:47 app/templates/music.html:36
+#: app/templates/music.html:37
+msgid "Catalogue number"
+msgstr "Numero di catalogo"
+
+#: app/routers/music_photo.py:66
+msgid "Title and artist"
+msgstr ""
+
+#: app/routers/music_photo.py:67
+msgid "Title only"
+msgstr ""
+
+#: app/routers/music_photo.py:69
+msgid "Catalogue number only"
+msgstr ""
+
+#: app/routers/music_photo.py:72
+msgid "Title without the artist"
+msgstr ""
+
+#: app/routers/music_photo.py:74
+msgid "Artist only"
+msgstr ""
+
+#: app/routers/music_photo.py:141
+msgid "Cover recognition is not set up on this server (SHELF_COVER_BRIDGE_URL)."
+msgstr ""
+
+#: app/routers/music_photo.py:144
+msgid "Please choose a photo."
+msgstr ""
+
+#: app/routers/music_photo.py:149
+msgid "Photo is too large (max 20 MB)"
+msgstr ""
+
+#: app/routers/music_photo.py:163
+msgid "The cover recognition service did not answer. Try again in a moment."
+msgstr ""
+
+#: app/routers/music_photo.py:166
+#, python-format
+msgid "Cover recognition failed: %(why)s"
+msgstr ""
+
+#: app/routers/music_photo.py:184
+msgid "No release was recognised in this photo. Try a straighter, closer photo of the front cover."
+msgstr ""
 
 #: app/routers/pages.py:187
 msgid "Author no longer exists"
@@ -5426,7 +5479,7 @@ msgstr ""
 msgid "RomM game"
 msgstr ""
 
-#: app/services/setup_guide.py:22
+#: app/services/setup_guide.py:22 app/templates/fragments/intake_tabs.html:5
 msgid "Books"
 msgstr ""
 
@@ -6383,7 +6436,7 @@ msgstr ""
 #: app/templates/fragments/settings/library.html:183
 #: app/templates/fragments/settings/library.html:226
 #: app/templates/fragments/settings/library.html:259
-#: app/templates/intake.html:266
+#: app/templates/intake.html:267
 msgid "Add"
 msgstr "Aggiungi"
 
@@ -7103,7 +7156,7 @@ msgstr ""
 #: app/templates/fragments/series_card.html:159
 #: app/templates/fragments/series_card.html:173
 #: app/templates/fragments/series_card.html:212 app/templates/home.html:226
-#: app/templates/intake.html:49 app/templates/item_edit.html:399
+#: app/templates/intake.html:50 app/templates/item_edit.html:399
 #: app/templates/trip.html:117
 msgid "Cancel"
 msgstr "Annulla"
@@ -7137,223 +7190,223 @@ msgstr "Ancora nessun elemento."
 msgid "Start scanning"
 msgstr "Inizia a scansionare"
 
-#: app/templates/intake.html:6
+#: app/templates/intake.html:7
 msgid "Photograph books on a shelf, in a stack, or face-up &mdash; front cover is fine. The vision model reads spines and recognizes covers; a readable back-cover barcode gives exact-edition metadata. Review the list, then confirm."
 msgstr "Fotografa i libri su uno scaffale, in pila o a faccia in su (va bene anche la copertina). Il modello di visione legge i dorsi e riconosce le copertine; un codice a barre leggibile sul retro dà i dati dell'edizione esatta. Controlla l'elenco, poi conferma."
 
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "Set one up under"
 msgstr "Configurane uno in"
 
 #: app/templates/fragments/settings/sidebar.html:16
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "Integrations"
 msgstr "Integrazioni"
 
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "— an Anthropic API key (best accuracy), any OpenAI-compatible endpoint, or a local Ollama model (free, private)."
 msgstr ": una chiave API Anthropic (la più precisa), un qualsiasi endpoint compatibile con OpenAI o un modello Ollama locale (gratuito e privato)."
 
-#: app/templates/intake.html:28
+#: app/templates/intake.html:29
 msgid "Take photo"
 msgstr "Scatta una foto"
 
-#: app/templates/intake.html:31
+#: app/templates/intake.html:32
 msgid "Choose photo"
 msgstr "Scegli una foto"
 
-#: app/templates/intake.html:34
+#: app/templates/intake.html:35
 msgid "Read Photo"
 msgstr "Leggi la foto"
 
-#: app/templates/intake.html:35 app/templates/intake.html:86
-#: app/templates/intake.html:91
+#: app/templates/intake.html:36 app/templates/intake.html:87
+#: app/templates/intake.html:92
 msgid "Reading…"
 msgstr "Lettura in corso…"
 
-#: app/templates/intake.html:47
+#: app/templates/intake.html:48
 msgid "Capture"
 msgstr "Scatta"
 
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "Provider:"
 msgstr "Servizio:"
 
 #: app/templates/fragments/settings/integrations.html:672
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "OpenAI-compatible"
 msgstr "Compatibile con OpenAI"
 
 #: app/templates/fragments/settings/integrations.html:673
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "Ollama (local)"
 msgstr "Ollama (locale)"
 
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "photos are analyzed in memory and not stored."
 msgstr "le foto vengono analizzate in memoria e non vengono salvate."
 
-#: app/templates/intake.html:54
+#: app/templates/intake.html:55
 msgid "Add books to"
 msgstr "Aggiungi i libri in"
 
-#: app/templates/intake.html:63 app/templates/intake.html:262
+#: app/templates/intake.html:64 app/templates/intake.html:263
 msgid "Owned (uncheck for wishlist)"
 msgstr "Posseduti (deseleziona per la lista desideri)"
 
-#: app/templates/intake.html:67
+#: app/templates/intake.html:68
 msgid "Shelf photo preview"
 msgstr "Anteprima della foto dello scaffale"
 
-#: app/templates/intake.html:75
+#: app/templates/intake.html:76
 msgid "This is what the AI will see"
 msgstr "Ecco cosa vedrà l'IA"
 
-#: app/templates/intake.html:77
+#: app/templates/intake.html:78
 msgid "Your photo is"
 msgstr "La tua foto è"
 
-#: app/templates/intake.html:77
+#: app/templates/intake.html:78
 msgid "larger than what the model receives. Below is the downscaled version at actual size &mdash; pan around: if you can't read the spines here, neither can it."
 msgstr "più grande di quella che riceve il modello. Qui sotto c'è la versione ridotta a grandezza reale: scorrila, e se qui non riesci a leggere i dorsi, non ci riuscirà nemmeno il modello."
 
-#: app/templates/intake.html:85
+#: app/templates/intake.html:86
 msgid "Send as-is ("
 msgstr "Invia così com'è ("
 
-#: app/templates/intake.html:90
+#: app/templates/intake.html:91
 msgid "Send high-res &mdash;"
 msgstr "Invia in alta risoluzione:"
 
-#: app/templates/intake.html:90
+#: app/templates/intake.html:91
 msgid "tiles ("
 msgstr "riquadri ("
 
-#: app/templates/intake.html:94
+#: app/templates/intake.html:95
 msgid "High-res splits the original into overlapping full-resolution tiles so every spine stays legible. Cost estimates are approximate."
 msgstr "L'alta risoluzione divide l'originale in riquadri sovrapposti a piena risoluzione, così ogni dorso resta leggibile. I costi sono stime approssimative."
 
-#: app/templates/intake.html:103
+#: app/templates/intake.html:104
 msgid "This photo may be too small to read"
 msgstr "Questa foto potrebbe essere troppo piccola da leggere"
 
-#: app/templates/intake.html:105
+#: app/templates/intake.html:106
 msgid "This photo is"
 msgstr "Questa foto è"
 
-#: app/templates/intake.html:106
+#: app/templates/intake.html:107
 msgid "Spines this small often don't read well &mdash; take or choose another photo, or click Read Photo anyway."
 msgstr "Dorsi così piccoli spesso non si leggono bene: scatta o scegli un'altra foto, oppure fai comunque clic su Leggi la foto."
 
-#: app/templates/intake.html:111
+#: app/templates/intake.html:112
 msgid "Take another photo"
 msgstr "Scatta un'altra foto"
 
-#: app/templates/intake.html:114
+#: app/templates/intake.html:115
 msgid "Choose another photo"
 msgstr "Scegli un'altra foto"
 
-#: app/templates/intake.html:128
+#: app/templates/intake.html:129
 msgid "Reading your photo…"
 msgstr "Lettura della foto…"
 
-#: app/templates/intake.html:129
+#: app/templates/intake.html:130
 msgid "The vision model is analyzing your photo &mdash; large shelves can take a minute."
 msgstr "Il modello di visione sta analizzando la foto: gli scaffali grandi possono richiedere un minuto."
 
-#: app/templates/intake.html:139
+#: app/templates/intake.html:140
 msgid "Adding books…"
 msgstr "Aggiunta dei libri…"
 
-#: app/templates/intake.html:140
+#: app/templates/intake.html:141
 msgid "Looking up metadata for each selected book &mdash; a few seconds per book."
 msgstr "Ricerca dei dati per ogni libro selezionato: qualche secondo per libro."
 
-#: app/templates/intake.html:147
+#: app/templates/intake.html:148
 msgid "Done"
 msgstr "Fatto"
 
-#: app/templates/intake.html:151
+#: app/templates/intake.html:152
 msgid "skipped"
 msgstr "saltati"
 
-#: app/templates/intake.html:153
+#: app/templates/intake.html:154
 msgid "&mdash; covers are fetched in the background."
 msgstr ": le copertine vengono scaricate in background."
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; restored from Trash"
 msgstr " (ripristinato dal cestino)"
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; title didn't match the catalogue, added title only &mdash; fix it on the item page"
 msgstr " (il titolo non corrisponde al catalogo, aggiunto solo il titolo: correggilo nella pagina dell'elemento)"
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; no metadata found, added title only"
 msgstr " (nessun dato trovato, aggiunto solo il titolo)"
 
-#: app/templates/intake.html:172
+#: app/templates/intake.html:173
 msgid "Scan Another Shelf"
 msgstr "Scansiona un altro scaffale"
 
 #: app/templates/fragments/audit_report.html:67
 #: app/templates/fragments/audit_strip.html:27
-#: app/templates/fragments/item_copies.html:95 app/templates/intake.html:179
+#: app/templates/fragments/item_copies.html:95 app/templates/intake.html:180
 #: app/templates/trip.html:104
 msgid "Found"
 msgstr "Ritrovato"
 
-#: app/templates/intake.html:179
+#: app/templates/intake.html:180
 msgid "books"
 msgstr "libri"
 
-#: app/templates/intake.html:180
+#: app/templates/intake.html:181
 msgid "Not added yet"
 msgstr ""
 
-#: app/templates/fragments/trash_list.html:66 app/templates/intake.html:182
+#: app/templates/fragments/trash_list.html:66 app/templates/intake.html:183
 msgid "Select all"
 msgstr "Seleziona tutti"
 
-#: app/templates/intake.html:183
+#: app/templates/intake.html:184
 msgid "Deselect all"
 msgstr "Deseleziona tutti"
 
-#: app/templates/intake.html:219
+#: app/templates/intake.html:220
 msgid "Identified from the cover, not read — double-check"
 msgstr "Riconosciuto dalla copertina, non letto: controlla"
 
-#: app/templates/intake.html:220
+#: app/templates/intake.html:221
 msgid "recognized"
 msgstr "riconosciuto"
 
-#: app/templates/intake.html:229 app/templates/shelf_fill.html:36
+#: app/templates/intake.html:230 app/templates/shelf_fill.html:36
 msgid "Media type"
 msgstr "Tipo di media"
 
-#: app/templates/intake.html:236
+#: app/templates/intake.html:237
 msgid "Not added. The ISBN is that of a book on your wishlist:"
 msgstr ""
 
-#: app/templates/intake.html:238
+#: app/templates/intake.html:239
 msgid "Correct this row, or press Add to add the book without an ISBN."
 msgstr ""
 
-#: app/templates/intake.html:255 app/templates/scan.html:209
+#: app/templates/intake.html:256 app/templates/scan.html:209
 #: app/templates/shelf_fill.html:59
 msgid "Default tags"
 msgstr "Tag predefiniti"
 
-#: app/templates/intake.html:257
+#: app/templates/intake.html:258
 msgid "Default tags — e.g. Cookbook; Signed"
 msgstr "Tag predefiniti, es. Ricettario; Autografato"
 
-#: app/templates/intake.html:266
+#: app/templates/intake.html:267
 msgid "to Library"
 msgstr "alla biblioteca"
 
-#: app/templates/intake.html:267
+#: app/templates/intake.html:268
 msgid "Adding…"
 msgstr "Aggiunta in corso…"
 
@@ -8404,13 +8457,8 @@ msgstr "Titolo dell'uscita"
 msgid "Barcode"
 msgstr "Codice a barre"
 
-#: app/templates/fragments/music_discogs.html:84
-#: app/templates/fragments/music_match.html:47 app/templates/music.html:36
-#: app/templates/music.html:37
-msgid "Catalogue number"
-msgstr "Numero di catalogo"
-
 #: app/templates/fragments/music_match.html:53 app/templates/music.html:41
+#: app/templates/music_photo.html:40
 msgid "Search MusicBrainz"
 msgstr "Cerca su MusicBrainz"
 
@@ -8418,7 +8466,7 @@ msgstr "Cerca su MusicBrainz"
 msgid "Matching releases"
 msgstr "Uscite corrispondenti"
 
-#: app/templates/music.html:80
+#: app/templates/music.html:80 app/templates/music_photo.html:70
 msgid "Add release"
 msgstr "Aggiungi l'uscita"
 
@@ -8511,6 +8559,56 @@ msgstr "A questo elemento musicale non è ancora collegata un'uscita MusicBrainz
 #: app/templates/music_item.html:107
 msgid "Loading Discogs pressing information…"
 msgstr "Caricamento delle informazioni sulla stampa da Discogs…"
+
+#: app/templates/music_photo.html:2 app/templates/music_photo.html:6
+msgid "Identify a record from its cover"
+msgstr ""
+
+#: app/templates/music_photo.html:7
+msgid "Take a photo of the cover. Claude proposes the releases it could be; pick one to search MusicBrainz, then add the exact pressing."
+msgstr ""
+
+#: app/templates/music_photo.html:18
+msgid "Possible matches"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "likely"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "possible"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "guess"
+msgstr ""
+
+#: app/templates/music_photo.html:40
+#, python-format
+msgid "%(n)s found"
+msgstr ""
+
+#: app/templates/music_photo.html:40
+msgid "20+ found"
+msgstr ""
+
+#: app/templates/music_photo.html:74
+msgid "More pressings: use the highlighted search button."
+msgstr ""
+
+#: app/templates/music_photo.html:78
+msgid "MusicBrainz found nothing for this one. Edit the search on the Music page."
+msgstr ""
+
+#: app/templates/music_photo.html:89
+msgid "Text read on the cover"
+msgstr ""
+
+#: app/templates/music_photo.html:93
+#, python-format
+msgid "Recognised by %(model)s in %(s)s s. The photo was not kept."
+msgstr ""
 
 #: app/templates/no_library.html:6
 msgid "No library"
@@ -10551,6 +10649,10 @@ msgstr "Non nella tua biblioteca"
 msgid "No progress yet"
 msgstr ""
 
+#: app/templates/fragments/intake_tabs.html:5
+msgid "Record cover"
+msgstr ""
+
 #: app/templates/fragments/item_card.html:12
 #: app/templates/fragments/item_row.html:63
 #: app/templates/fragments/item_row.html:81
@@ -11027,6 +11129,30 @@ msgstr "Con Salva colleghi questa uscita e la sua tracklist. Seleziona solo i ca
 #: app/templates/fragments/music_match.html:60
 msgid "Review"
 msgstr "Esamina"
+
+#: app/templates/fragments/music_photo_form.html:14
+msgid "Photo of the cover"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:15
+msgid "For a record without a barcode: photograph the front cover, straight on, filling the frame. Recognition takes 10 to 30 seconds."
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:16
+msgid "Photo"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:19
+msgid "Identify"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:19
+msgid "Recognising…"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:21
+msgid "Recognising the cover, then searching MusicBrainz. This takes 10 to 30 seconds; the results appear below."
+msgstr ""
 
 #: app/templates/fragments/music_scan_choices.html:10
 msgid "Choose the matching release below"

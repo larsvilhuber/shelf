@@ -35,7 +35,7 @@ msgid "You no longer have access here. Shelf refused this request. Reload the pa
 msgstr ""
 
 #: app/browse_columns.py:62 app/templates/fragments/music_match.html:29
-#: app/templates/intake.html:216 app/templates/item_edit.html:76
+#: app/templates/intake.html:217 app/templates/item_edit.html:76
 #: app/templates/location_order.html:42 app/templates/valuation_report.html:80
 msgid "Title"
 msgstr "标题"
@@ -54,7 +54,7 @@ msgstr "类型"
 #: app/templates/fragments/item_copy_edit.html:46
 #: app/templates/fragments/labels_scope.html:12
 #: app/templates/fragments/manual_add_form.html:162
-#: app/templates/intake.html:245 app/templates/item_edit.html:24
+#: app/templates/intake.html:246 app/templates/item_edit.html:24
 #: app/templates/item_edit.html:289 app/templates/item_edit.html:294
 msgid "Location"
 msgstr "位置"
@@ -105,7 +105,7 @@ msgstr "页数"
 msgid "Language"
 msgstr "语言"
 
-#: app/browse_columns.py:74 app/templates/intake.html:149
+#: app/browse_columns.py:74 app/templates/intake.html:150
 #: app/templates/stats_wrapup.html:41
 msgid "Added"
 msgstr "添加日期"
@@ -172,7 +172,7 @@ msgstr "游戏时长"
 msgid "Disc format"
 msgstr ""
 
-#: app/browse_filters.py:409 app/features.py:421 app/services/duplicates.py:94
+#: app/browse_filters.py:409 app/features.py:422 app/services/duplicates.py:94
 #: app/templates/fragments/digitization_filter.html:6
 #: app/templates/fragments/digitization_root.html:12
 msgid "Digitization"
@@ -730,159 +730,159 @@ msgstr "音乐"
 msgid "Music releases with Discogs details."
 msgstr "音乐发行版，附 Discogs 详细信息。"
 
-#: app/features.py:293 app/nav.py:53
+#: app/features.py:294 app/nav.py:53
 #: app/templates/periodical_publication.html:2 app/templates/periodicals.html:2
 #: app/templates/periodicals.html:8
 msgid "Periodicals"
 msgstr "期刊"
 
-#: app/features.py:294
+#: app/features.py:295
 msgid "Magazines and other periodicals, grouped by publication."
 msgstr "杂志等期刊，按刊物分组。"
 
-#: app/features.py:306 app/nav.py:60 app/templates/location.html:32
+#: app/features.py:307 app/nav.py:60 app/templates/location.html:32
 #: app/templates/shelf_fill.html:2 app/templates/shelf_fill.html:9
 msgid "Shelf Fill"
 msgstr "定位上架"
 
-#: app/features.py:307
+#: app/features.py:308
 msgid "Place items on shelves and see how full each location is."
 msgstr "将条目上架，并查看各位置的占用情况。"
 
-#: app/features.py:314 app/services/browse_counts.py:35
-#: app/templates/intake.html:2 app/templates/intake.html:5
-#: app/templates/intake.html:11
+#: app/features.py:315 app/services/browse_counts.py:35
+#: app/templates/intake.html:2 app/templates/intake.html:6
+#: app/templates/intake.html:12
 msgid "Photo Intake"
 msgstr "拍照入库"
 
-#: app/features.py:315
+#: app/features.py:316
 msgid "Add many books at once from a photo of a shelf."
 msgstr "拍一张书架照片，一次添加多本书。"
 
-#: app/features.py:323
+#: app/features.py:324
 msgid "Needs a vision service. Most charge for use; Ollama is free on your own machine."
 msgstr ""
 
-#: app/features.py:327 app/services/duplicates.py:96
+#: app/features.py:328 app/services/duplicates.py:96
 msgid "Hardcover"
 msgstr "Hardcover"
 
-#: app/features.py:328
+#: app/features.py:329
 msgid "Discover, reading-status sync and transfers with Hardcover."
 msgstr "「发现」、阅读状态同步，以及与 Hardcover 互相导入导出。"
 
-#: app/features.py:352 app/features.py:454
+#: app/features.py:353 app/features.py:455
 msgid "Needs a free Hardcover token."
 msgstr ""
 
-#: app/features.py:356
+#: app/features.py:357
 msgid "Audiobookshelf sync"
 msgstr "Audiobookshelf 同步"
 
-#: app/features.py:357
+#: app/features.py:358
 msgid "Import and link items from Audiobookshelf libraries."
 msgstr "从 Audiobookshelf 媒体库导入并关联条目。"
 
-#: app/features.py:371
+#: app/features.py:372
 msgid "Needs your own Audiobookshelf server and its API key."
 msgstr ""
 
-#: app/features.py:375
+#: app/features.py:376
 msgid "Komga"
 msgstr "Komga"
 
-#: app/features.py:376
+#: app/features.py:377
 msgid "Link comics and manga to a Komga server."
 msgstr "将漫画关联到 Komga 服务器。"
 
-#: app/features.py:389
+#: app/features.py:390
 msgid "Needs your own Komga server and its API key."
 msgstr ""
 
-#: app/features.py:393
+#: app/features.py:394
 msgid "RomM"
 msgstr "RomM"
 
-#: app/features.py:394
+#: app/features.py:395
 msgid "Link video games to a RomM server."
 msgstr "将电子游戏关联到 RomM 服务器。"
 
-#: app/features.py:407
+#: app/features.py:408
 msgid "Needs your own RomM server and its API token."
 msgstr ""
 
-#: app/features.py:412 app/nav.py:62 app/templates/trip.html:2
+#: app/features.py:413 app/nav.py:62 app/templates/trip.html:2
 #: app/templates/trip.html:34
 msgid "Trip list"
 msgstr ""
 
-#: app/features.py:413
+#: app/features.py:414
 msgid "Suggests unread books for a trip and keeps one packing list for the library."
 msgstr ""
 
-#: app/features.py:422
+#: app/features.py:423
 msgid "Record which discs and tapes you have copied to a server, and list what is left."
 msgstr ""
 
-#: app/features.py:428
+#: app/features.py:429
 msgid "Collector tools"
 msgstr "收藏工具"
 
-#: app/features.py:429
+#: app/features.py:430
 msgid "Copy barcode labels, shelf audits and the duplicate finder."
 msgstr "册条码标签、书架盘点与重复项查找。"
 
-#: app/features.py:441 app/templates/fragments/settings/release_radar.html:8
+#: app/features.py:442 app/templates/fragments/settings/release_radar.html:8
 msgid "Release radar"
 msgstr "新卷雷达"
 
-#: app/features.py:442
+#: app/features.py:443
 msgid "Watch series for newly announced volumes and send a daily digest."
 msgstr "关注系列的新卷公告，每天发送汇总。"
 
-#: app/features.py:458 app/templates/account.html:135
+#: app/features.py:459 app/templates/account.html:135
 #: app/templates/fragments/settings/users.html:112
 msgid "API tokens"
 msgstr "API 令牌"
 
-#: app/features.py:459
+#: app/features.py:460
 msgid "Read-only API tokens for dashboards and scripts, and the /api/v1 endpoints they read."
 msgstr "供仪表盘和脚本使用的只读 API 令牌，以及它们读取的 /api/v1 接口。"
 
-#: app/features.py:470
+#: app/features.py:471
 msgid "Minimal"
 msgstr "精简"
 
-#: app/features.py:470
+#: app/features.py:471
 msgid "Scan, catalogue and browse. Nothing optional."
 msgstr "扫码、编目和浏览，不含任何可选功能。"
 
-#: app/features.py:471
+#: app/features.py:472
 msgid "Standard"
 msgstr "标准"
 
-#: app/features.py:471
+#: app/features.py:472
 msgid "The everyday extras for a home library."
 msgstr "家庭书库的日常扩展功能。"
 
-#: app/features.py:473
+#: app/features.py:474
 msgid "Everything"
 msgstr "全部"
 
-#: app/features.py:474
+#: app/features.py:475
 msgid "Every feature, including sharing, valuation, photo intake and the integrations."
 msgstr "所有功能，包括分享、估值、拍照入库和各项集成。"
 
-#: app/features.py:617 app/features.py:651
+#: app/features.py:618 app/features.py:652
 msgid "Turn it off anyway?"
 msgstr "仍要关闭吗？"
 
-#: app/features.py:678
+#: app/features.py:679
 #, python-format
 msgid "Apply %(profile)s anyway?"
 msgstr "仍要应用 %(profile)s 吗？"
 
-#: app/features.py:684 app/templates/feature_disabled.html:7
+#: app/features.py:685 app/templates/feature_disabled.html:7
 #, python-format
 msgid "%(feature)s is turned off on this Shelf."
 msgstr "%(feature)s 在此 Shelf 上已关闭。"
@@ -1003,7 +1003,7 @@ msgstr "重复项"
 
 #: app/nav.py:80 app/routers/items_common.py:84
 #: app/templates/fragments/settings/page_header.html:3
-#: app/templates/intake.html:11 app/templates/settings.html:2
+#: app/templates/intake.html:12 app/templates/settings.html:2
 msgid "Settings"
 msgstr "设置"
 
@@ -1709,7 +1709,7 @@ msgstr ""
 msgid "Invalid photo dimensions"
 msgstr "照片尺寸无效"
 
-#: app/routers/intake.py:75 app/templates/intake.html:10
+#: app/routers/intake.py:75 app/templates/intake.html:11
 msgid "No vision provider configured"
 msgstr "未配置视觉识别服务"
 
@@ -1722,6 +1722,7 @@ msgid "Photo is too large (max 10 MB)"
 msgstr "照片过大（最大 10 MB）"
 
 #: app/routers/intake.py:117 app/routers/intake.py:126
+#: app/routers/music_photo.py:147
 msgid "Empty upload"
 msgstr "上传内容为空"
 
@@ -2254,9 +2255,9 @@ msgstr "未选择目标位置"
 #: app/templates/fragments/item_copies.html:143
 #: app/templates/fragments/item_copy_edit.html:49
 #: app/templates/fragments/trash_list.html:156
-#: app/templates/fragments/trip_row.html:33 app/templates/intake.html:56
-#: app/templates/intake.html:246 app/templates/music.html:77
-#: app/templates/valuation_report.html:69
+#: app/templates/fragments/trip_row.html:33 app/templates/intake.html:57
+#: app/templates/intake.html:247 app/templates/music.html:77
+#: app/templates/music_photo.html:67 app/templates/valuation_report.html:69
 msgid "No location"
 msgstr "未指定位置"
 
@@ -2464,7 +2465,8 @@ msgstr "未找到匹配的 Discogs 发行版。"
 msgid "Discogs lookup failed."
 msgstr "Discogs 查询失败。"
 
-#: app/routers/music.py:170 app/templates/music.html:70
+#: app/routers/music.py:170 app/routers/music_photo.py:106
+#: app/templates/music.html:70 app/templates/music_photo.html:61
 msgid "Choose format"
 msgstr "选择格式"
 
@@ -2544,6 +2546,57 @@ msgstr "无效的 Discogs 发行版 ID"
 #: app/routers/music.py:798
 msgid "Discogs did not return a concrete release"
 msgstr "Discogs 未返回具体的发行版"
+
+#: app/routers/music_photo.py:65 app/templates/fragments/music_discogs.html:84
+#: app/templates/fragments/music_match.html:47 app/templates/music.html:36
+#: app/templates/music.html:37
+msgid "Catalogue number"
+msgstr "目录编号"
+
+#: app/routers/music_photo.py:66
+msgid "Title and artist"
+msgstr ""
+
+#: app/routers/music_photo.py:67
+msgid "Title only"
+msgstr ""
+
+#: app/routers/music_photo.py:69
+msgid "Catalogue number only"
+msgstr ""
+
+#: app/routers/music_photo.py:72
+msgid "Title without the artist"
+msgstr ""
+
+#: app/routers/music_photo.py:74
+msgid "Artist only"
+msgstr ""
+
+#: app/routers/music_photo.py:141
+msgid "Cover recognition is not set up on this server (SHELF_COVER_BRIDGE_URL)."
+msgstr ""
+
+#: app/routers/music_photo.py:144
+msgid "Please choose a photo."
+msgstr ""
+
+#: app/routers/music_photo.py:149
+msgid "Photo is too large (max 20 MB)"
+msgstr ""
+
+#: app/routers/music_photo.py:163
+msgid "The cover recognition service did not answer. Try again in a moment."
+msgstr ""
+
+#: app/routers/music_photo.py:166
+#, python-format
+msgid "Cover recognition failed: %(why)s"
+msgstr ""
+
+#: app/routers/music_photo.py:184
+msgid "No release was recognised in this photo. Try a straighter, closer photo of the front cover."
+msgstr ""
 
 #: app/routers/pages.py:187
 msgid "Author no longer exists"
@@ -5414,7 +5467,7 @@ msgstr ""
 msgid "RomM game"
 msgstr ""
 
-#: app/services/setup_guide.py:22
+#: app/services/setup_guide.py:22 app/templates/fragments/intake_tabs.html:5
 msgid "Books"
 msgstr ""
 
@@ -6368,7 +6421,7 @@ msgstr "这里还没有内容。要申请借阅，请在你能查看的书库中
 #: app/templates/fragments/settings/library.html:183
 #: app/templates/fragments/settings/library.html:226
 #: app/templates/fragments/settings/library.html:259
-#: app/templates/intake.html:266
+#: app/templates/intake.html:267
 msgid "Add"
 msgstr "添加"
 
@@ -7087,7 +7140,7 @@ msgstr "备注（可选）"
 #: app/templates/fragments/series_card.html:159
 #: app/templates/fragments/series_card.html:173
 #: app/templates/fragments/series_card.html:212 app/templates/home.html:226
-#: app/templates/intake.html:49 app/templates/item_edit.html:399
+#: app/templates/intake.html:50 app/templates/item_edit.html:399
 #: app/templates/trip.html:117
 msgid "Cancel"
 msgstr "取消"
@@ -7121,223 +7174,223 @@ msgstr "还没有条目。"
 msgid "Start scanning"
 msgstr "开始扫码"
 
-#: app/templates/intake.html:6
+#: app/templates/intake.html:7
 msgid "Photograph books on a shelf, in a stack, or face-up &mdash; front cover is fine. The vision model reads spines and recognizes covers; a readable back-cover barcode gives exact-edition metadata. Review the list, then confirm."
 msgstr "拍下书架上的书、一摞书或平放的书 &mdash; 拍封面也可以。视觉模型会读取书脊、识别封面；能看清的封底条码可以给出准确版本的资料。核对列表后确认即可。"
 
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "Set one up under"
 msgstr "请前往"
 
 #: app/templates/fragments/settings/sidebar.html:16
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "Integrations"
 msgstr "集成"
 
-#: app/templates/intake.html:11
+#: app/templates/intake.html:12
 msgid "— an Anthropic API key (best accuracy), any OpenAI-compatible endpoint, or a local Ollama model (free, private)."
 msgstr "— 配置 Anthropic API 密钥（准确度最高）、任意兼容 OpenAI 的接口，或本地 Ollama 模型（免费、私密）。"
 
-#: app/templates/intake.html:28
+#: app/templates/intake.html:29
 msgid "Take photo"
 msgstr "拍照"
 
-#: app/templates/intake.html:31
+#: app/templates/intake.html:32
 msgid "Choose photo"
 msgstr "选择照片"
 
-#: app/templates/intake.html:34
+#: app/templates/intake.html:35
 msgid "Read Photo"
 msgstr "识别照片"
 
-#: app/templates/intake.html:35 app/templates/intake.html:86
-#: app/templates/intake.html:91
+#: app/templates/intake.html:36 app/templates/intake.html:87
+#: app/templates/intake.html:92
 msgid "Reading…"
 msgstr "读取中…"
 
-#: app/templates/intake.html:47
+#: app/templates/intake.html:48
 msgid "Capture"
 msgstr "拍摄"
 
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "Provider:"
 msgstr "数据源："
 
 #: app/templates/fragments/settings/integrations.html:672
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "OpenAI-compatible"
 msgstr "OpenAI 兼容接口"
 
 #: app/templates/fragments/settings/integrations.html:673
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "Ollama (local)"
 msgstr "Ollama（本地）"
 
-#: app/templates/intake.html:52
+#: app/templates/intake.html:53
 msgid "photos are analyzed in memory and not stored."
 msgstr "照片只在内存中分析，不会保存。"
 
-#: app/templates/intake.html:54
+#: app/templates/intake.html:55
 msgid "Add books to"
 msgstr "添加图书到"
 
-#: app/templates/intake.html:63 app/templates/intake.html:262
+#: app/templates/intake.html:64 app/templates/intake.html:263
 msgid "Owned (uncheck for wishlist)"
 msgstr "已拥有（取消勾选则加入心愿单）"
 
-#: app/templates/intake.html:67
+#: app/templates/intake.html:68
 msgid "Shelf photo preview"
 msgstr "书架照片预览"
 
-#: app/templates/intake.html:75
+#: app/templates/intake.html:76
 msgid "This is what the AI will see"
 msgstr "这就是 AI 将看到的画面"
 
-#: app/templates/intake.html:77
+#: app/templates/intake.html:78
 msgid "Your photo is"
 msgstr "你的照片是"
 
-#: app/templates/intake.html:77
+#: app/templates/intake.html:78
 msgid "larger than what the model receives. Below is the downscaled version at actual size &mdash; pan around: if you can't read the spines here, neither can it."
 msgstr "大于模型实际接收的尺寸。下面是按实际大小显示的缩小版 &mdash; 拖动查看：这里看不清书脊，模型也看不清。"
 
-#: app/templates/intake.html:85
+#: app/templates/intake.html:86
 msgid "Send as-is ("
 msgstr "原图发送 ("
 
-#: app/templates/intake.html:90
+#: app/templates/intake.html:91
 msgid "Send high-res &mdash;"
 msgstr "发送高分辨率 &mdash;"
 
-#: app/templates/intake.html:90
+#: app/templates/intake.html:91
 msgid "tiles ("
 msgstr "个分块 ("
 
-#: app/templates/intake.html:94
+#: app/templates/intake.html:95
 msgid "High-res splits the original into overlapping full-resolution tiles so every spine stays legible. Cost estimates are approximate."
 msgstr "高清模式会把原图切成相互重叠的全分辨率分块，确保每个书脊都清晰可读。费用估算仅供参考。"
 
-#: app/templates/intake.html:103
+#: app/templates/intake.html:104
 msgid "This photo may be too small to read"
 msgstr "这张照片可能太小，无法识别"
 
-#: app/templates/intake.html:105
+#: app/templates/intake.html:106
 msgid "This photo is"
 msgstr "这张照片的尺寸为"
 
-#: app/templates/intake.html:106
+#: app/templates/intake.html:107
 msgid "Spines this small often don't read well &mdash; take or choose another photo, or click Read Photo anyway."
 msgstr "书脊这么小通常识别不好 &mdash; 换一张照片，或者仍然点击「识别照片」。"
 
-#: app/templates/intake.html:111
+#: app/templates/intake.html:112
 msgid "Take another photo"
 msgstr "再拍一张"
 
-#: app/templates/intake.html:114
+#: app/templates/intake.html:115
 msgid "Choose another photo"
 msgstr "另选一张照片"
 
-#: app/templates/intake.html:128
+#: app/templates/intake.html:129
 msgid "Reading your photo…"
 msgstr "正在识别照片…"
 
-#: app/templates/intake.html:129
+#: app/templates/intake.html:130
 msgid "The vision model is analyzing your photo &mdash; large shelves can take a minute."
 msgstr "视觉模型正在分析照片 &mdash; 书多的书架可能需要一分钟。"
 
-#: app/templates/intake.html:139
+#: app/templates/intake.html:140
 msgid "Adding books…"
 msgstr "正在添加图书…"
 
-#: app/templates/intake.html:140
+#: app/templates/intake.html:141
 msgid "Looking up metadata for each selected book &mdash; a few seconds per book."
 msgstr "正在为每本选中的书查找资料 &mdash; 每本需要几秒。"
 
-#: app/templates/intake.html:147
+#: app/templates/intake.html:148
 msgid "Done"
 msgstr "完成"
 
-#: app/templates/intake.html:151
+#: app/templates/intake.html:152
 msgid "skipped"
 msgstr "已跳过"
 
-#: app/templates/intake.html:153
+#: app/templates/intake.html:154
 msgid "&mdash; covers are fetched in the background."
 msgstr "&mdash; 封面在后台获取。"
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; restored from Trash"
 msgstr "&mdash; 已从回收站恢复"
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; title didn't match the catalogue, added title only &mdash; fix it on the item page"
 msgstr "&mdash; 书名与目录不匹配，仅以书名添加 &mdash; 请在条目页修正"
 
-#: app/templates/intake.html:164
+#: app/templates/intake.html:165
 msgid "&mdash; no metadata found, added title only"
 msgstr "&mdash; 未找到资料，仅以书名添加"
 
-#: app/templates/intake.html:172
+#: app/templates/intake.html:173
 msgid "Scan Another Shelf"
 msgstr "再拍一层书架"
 
 #: app/templates/fragments/audit_report.html:67
 #: app/templates/fragments/audit_strip.html:27
-#: app/templates/fragments/item_copies.html:95 app/templates/intake.html:179
+#: app/templates/fragments/item_copies.html:95 app/templates/intake.html:180
 #: app/templates/trip.html:104
 msgid "Found"
 msgstr "已找到"
 
-#: app/templates/intake.html:179
+#: app/templates/intake.html:180
 msgid "books"
 msgstr "本书"
 
-#: app/templates/intake.html:180
+#: app/templates/intake.html:181
 msgid "Not added yet"
 msgstr ""
 
-#: app/templates/fragments/trash_list.html:66 app/templates/intake.html:182
+#: app/templates/fragments/trash_list.html:66 app/templates/intake.html:183
 msgid "Select all"
 msgstr "全选"
 
-#: app/templates/intake.html:183
+#: app/templates/intake.html:184
 msgid "Deselect all"
 msgstr "取消全选"
 
-#: app/templates/intake.html:219
+#: app/templates/intake.html:220
 msgid "Identified from the cover, not read — double-check"
 msgstr "根据封面识别，并非读取所得 — 请再核对"
 
-#: app/templates/intake.html:220
+#: app/templates/intake.html:221
 msgid "recognized"
 msgstr "按封面识别"
 
-#: app/templates/intake.html:229 app/templates/shelf_fill.html:36
+#: app/templates/intake.html:230 app/templates/shelf_fill.html:36
 msgid "Media type"
 msgstr "媒体类型"
 
-#: app/templates/intake.html:236
+#: app/templates/intake.html:237
 msgid "Not added. The ISBN is that of a book on your wishlist:"
 msgstr ""
 
-#: app/templates/intake.html:238
+#: app/templates/intake.html:239
 msgid "Correct this row, or press Add to add the book without an ISBN."
 msgstr ""
 
-#: app/templates/intake.html:255 app/templates/scan.html:209
+#: app/templates/intake.html:256 app/templates/scan.html:209
 #: app/templates/shelf_fill.html:59
 msgid "Default tags"
 msgstr "默认标签"
 
-#: app/templates/intake.html:257
+#: app/templates/intake.html:258
 msgid "Default tags — e.g. Cookbook; Signed"
 msgstr "默认标签 — 例如：食谱；签名本"
 
-#: app/templates/intake.html:266
+#: app/templates/intake.html:267
 msgid "to Library"
 msgstr "本到书库"
 
-#: app/templates/intake.html:267
+#: app/templates/intake.html:268
 msgid "Adding…"
 msgstr "添加中…"
 
@@ -8382,13 +8435,8 @@ msgstr "发行版标题"
 msgid "Barcode"
 msgstr "条码"
 
-#: app/templates/fragments/music_discogs.html:84
-#: app/templates/fragments/music_match.html:47 app/templates/music.html:36
-#: app/templates/music.html:37
-msgid "Catalogue number"
-msgstr "目录编号"
-
 #: app/templates/fragments/music_match.html:53 app/templates/music.html:41
+#: app/templates/music_photo.html:40
 msgid "Search MusicBrainz"
 msgstr "搜索 MusicBrainz"
 
@@ -8396,7 +8444,7 @@ msgstr "搜索 MusicBrainz"
 msgid "Matching releases"
 msgstr "匹配的发行版"
 
-#: app/templates/music.html:80
+#: app/templates/music.html:80 app/templates/music_photo.html:70
 msgid "Add release"
 msgstr "添加发行版"
 
@@ -8489,6 +8537,56 @@ msgstr "此音乐条目尚未关联确切的 MusicBrainz 发行版。"
 #: app/templates/music_item.html:107
 msgid "Loading Discogs pressing information…"
 msgstr "正在加载 Discogs 压片信息…"
+
+#: app/templates/music_photo.html:2 app/templates/music_photo.html:6
+msgid "Identify a record from its cover"
+msgstr ""
+
+#: app/templates/music_photo.html:7
+msgid "Take a photo of the cover. Claude proposes the releases it could be; pick one to search MusicBrainz, then add the exact pressing."
+msgstr ""
+
+#: app/templates/music_photo.html:18
+msgid "Possible matches"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "likely"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "possible"
+msgstr ""
+
+#: app/templates/music_photo.html:33
+msgid "guess"
+msgstr ""
+
+#: app/templates/music_photo.html:40
+#, python-format
+msgid "%(n)s found"
+msgstr ""
+
+#: app/templates/music_photo.html:40
+msgid "20+ found"
+msgstr ""
+
+#: app/templates/music_photo.html:74
+msgid "More pressings: use the highlighted search button."
+msgstr ""
+
+#: app/templates/music_photo.html:78
+msgid "MusicBrainz found nothing for this one. Edit the search on the Music page."
+msgstr ""
+
+#: app/templates/music_photo.html:89
+msgid "Text read on the cover"
+msgstr ""
+
+#: app/templates/music_photo.html:93
+#, python-format
+msgid "Recognised by %(model)s in %(s)s s. The photo was not kept."
+msgstr ""
 
 #: app/templates/no_library.html:6
 msgid "No library"
@@ -10512,6 +10610,10 @@ msgstr "不在你的书库中"
 msgid "No progress yet"
 msgstr ""
 
+#: app/templates/fragments/intake_tabs.html:5
+msgid "Record cover"
+msgstr ""
+
 #: app/templates/fragments/item_card.html:12
 #: app/templates/fragments/item_row.html:63
 #: app/templates/fragments/item_row.html:81
@@ -10984,6 +11086,30 @@ msgstr "保存后将关联此发行版及其曲目列表。请仅勾选要替换
 #: app/templates/fragments/music_match.html:60
 msgid "Review"
 msgstr "核对"
+
+#: app/templates/fragments/music_photo_form.html:14
+msgid "Photo of the cover"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:15
+msgid "For a record without a barcode: photograph the front cover, straight on, filling the frame. Recognition takes 10 to 30 seconds."
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:16
+msgid "Photo"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:19
+msgid "Identify"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:19
+msgid "Recognising…"
+msgstr ""
+
+#: app/templates/fragments/music_photo_form.html:21
+msgid "Recognising the cover, then searching MusicBrainz. This takes 10 to 30 seconds; the results appear below."
+msgstr ""
 
 #: app/templates/fragments/music_scan_choices.html:10
 msgid "Choose the matching release below"

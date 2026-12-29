@@ -41,6 +41,7 @@ _BODY = b"Request body too large"
 def _table() -> tuple[tuple[re.Pattern, int], ...]:
     """(pattern, ceiling) for every POST route that accepts a file upload."""
     from app.routers import items_csv, settings
+    from app.routers import music_photo
     from app.services import archive, covers, vision
 
     cover = covers.MAX_COVER_SIZE + MULTIPART_OVERHEAD
@@ -54,6 +55,7 @@ def _table() -> tuple[tuple[re.Pattern, int], ...]:
         (r"/api/items/\d+", cover),
         # The total, not the per-photo cap: one request carries every photo.
         (r"/api/intake/analyze", vision.MAX_TOTAL_INTAKE_BYTES + MULTIPART_OVERHEAD),
+        (r"/intake/cover", music_photo.MAX_PHOTO_BYTES + MULTIPART_OVERHEAD),
     ]
     return tuple((re.compile(p), c) for p, c in rows)
 
